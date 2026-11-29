@@ -66,9 +66,58 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
   setTimeout(function () { if (!alive) els.forEach(function (e) { e.classList.add('is-in'); }); }, 2500);
 })();
 
+// スクロールに合わせた2つの大きな動き（動きを減らす設定の人には出さない）
+// ① 写真が画面いっぱいに広がる ② 4つのプログラムが画面いっぱいの文字と色で切り替わる
+(function () {
+  var zm = document.querySelector('.zm');
+  var pg = document.getElementById('program');
+  if (reduce || (!zm && !pg)) return;
+  document.documentElement.classList.add('mo');
+  var items = pg ? pg.querySelectorAll('.plist > li') : [];
+  var dots = pg ? pg.querySelectorAll('.pdots span') : [];
+  var cur = -1;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function prog(el) {
+    var r = el.getBoundingClientRect();
+    var span = el.offsetHeight - innerHeight;
+    return span > 0 ? clamp(-r.top / span) : 1;
+  }
+  function setOn(i) {
+    if (i === cur) return;
+    cur = i;
+    pg.classList.remove('on-0', 'on-1', 'on-2', 'on-3');
+    pg.classList.add('on-' + i);
+    for (var k = 0; k < items.length; k++) {
+      items[k].classList.toggle('is-on', k === i);
+      if (dots[k]) dots[k].classList.toggle('is-on', k === i);
+    }
+  }
+  function update() {
+    ticking = false;
+    if (zm) {
+      var p = prog(zm);
+      var g = clamp(p / 0.55);
+      g = 1 - Math.pow(1 - g, 3);
+      zm.style.setProperty('--g', g.toFixed(4));
+      zm.style.setProperty('--t', clamp((p - 0.45) / 0.3).toFixed(4));
+    }
+    if (pg && items.length) setOn(Math.min(items.length - 1, Math.floor(prog(pg) * items.length)));
+  }
+  var ticking = false;
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  update();
+  // キーボードで隠れている項目に来たら、その項目を表に出す
+  if (pg) pg.addEventListener('focusin', function (e) {
+    var li = e.target.closest('.plist > li');
+    if (li) setOn(Array.prototype.indexOf.call(items, li));
+  });
+})();
+
 // PROGRAM一覧：スマホでは、画面の真ん中に来た行の写真を開く（パソコンはマウスを乗せたとき）
 (function () {
-  var rows = document.querySelectorAll('.plist li, .steps li');
+  var rows = document.documentElement.classList.contains('mo') ? document.querySelectorAll('.steps li') : document.querySelectorAll('.plist li, .steps li');
   if (!rows.length || !('IntersectionObserver' in window)) return;
   var mq = matchMedia('(max-width: 859px)');
   var io = new IntersectionObserver(function (es) {

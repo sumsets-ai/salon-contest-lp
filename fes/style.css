@@ -610,3 +610,56 @@ ol,ul{list-style:none}
 .foot__org small{font-size:12px;letter-spacing:.2em;color:#8d858f}
 .foot__plate{display:inline-block;background:#fff;border-radius:10px;padding:14px 22px}
 .foot__plate img{display:block;width:200px;height:auto}
+
+/* ===================== v6.7：MotionSitesを参考にした2つの大きな動き ===================== */
+/* 動きは .mo（JSあり・動きを減らす設定なし）のときだけ。それ以外は止まった絵で見せる */
+
+/* ① 写真が画面いっぱいに広がる（--g：広がり 0→1、--t：文字 0→1） */
+.zm{--g:1;--t:1;position:relative;background:var(--dark);color:#fff}
+.zm__stage{position:relative;height:min(100svh,860px);min-height:540px;overflow:hidden}
+.zm__ph{--s0:.42;position:absolute;inset:0;overflow:hidden;transform:scale(calc(var(--s0) + (1 - var(--s0)) * var(--g)));outline:2px solid rgba(201,163,90,calc(.8 * (1 - var(--g))));outline-offset:10px;will-change:transform}
+.zm__ph img{width:100%;height:100%;object-fit:cover;object-position:45% 4%}
+.zm__ph::after{content:"";position:absolute;inset:0;opacity:var(--t);background:linear-gradient(0deg,rgba(18,16,20,.92) 0,rgba(18,16,20,.55) 38%,rgba(18,16,20,0) 66%),linear-gradient(90deg,rgba(18,16,20,.55),rgba(18,16,20,0) 55%)}
+.zm__txt{position:absolute;left:0;right:0;bottom:0;max-width:var(--wrap);margin:0 auto;padding:0 20px clamp(40px,8vh,88px);opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 28px))}
+.zm__k{font-family:var(--en);font-style:italic;font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--gold)}
+.zm__k span{margin-left:14px;color:#d9d1d7}
+.zm__h{font-family:var(--min);font-weight:800;font-size:clamp(38px,6vw,72px);line-height:1.25;letter-spacing:.05em;margin-top:10px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.zm__s{margin-top:16px;font-size:15px;font-weight:700;color:#ece4ea}
+.zm__link{display:inline-block;margin-top:20px;padding:6px 0;font-weight:900;font-size:14px;letter-spacing:.06em;text-decoration:none;border-bottom:1.5px solid var(--gold);color:#fff}
+.zm__link::after{content:" →";font-family:var(--en);color:var(--gold)}
+@media (max-width:759px){.zm__ph{--s0:.7}.zm__ph img{object-position:46% 30%}}
+.mo .zm{height:250svh}
+.mo .zm__stage{position:sticky;top:0;height:100svh;min-height:0}
+
+/* ② 4つのプログラム：画面いっぱいの文字と企画色が、スクロールで切り替わる */
+.pdots{display:none}
+.mo #program{padding:0;height:calc(100svh + 4 * 70svh);background:var(--paper)}
+.mo #program>.wrap{position:sticky;top:0;height:100svh;max-width:none;margin:0;padding:84px max(20px,calc((100vw - var(--wrap)) / 2 + 20px)) 28px;display:flex;flex-direction:column;opacity:1!important;transform:none!important;background:var(--sc,var(--learn));transition:background-color .6s var(--ease)}
+.mo #program.on-0{--sc:var(--learn)}
+.mo #program.on-1{--sc:var(--watch)}
+.mo #program.on-2{--sc:var(--buy)}
+.mo #program.on-3{--sc:var(--talk)}
+.mo #program .mh--one{font-size:clamp(18px,2.6vw,28px);color:var(--ink)}
+.mo #program .plist{position:relative;flex:1;margin-top:16px;border-top:2px solid rgba(31,28,34,.85)}
+.mo #program .plist>li{position:absolute;inset:0;opacity:0;transform:none;transition:opacity .45s var(--ease);transition-delay:0s!important;pointer-events:none}
+.mo #program .plist>li.is-on{opacity:1}
+.mo #program .plist a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:0 0 8px;border:0;background:none!important;box-shadow:none!important;transform:none!important;pointer-events:none}
+.mo #program .plist a::before{display:none}
+.mo #program .plist a::after{content:"くわしく見る →";align-self:flex-start;margin-top:18px;padding:4px 0;font-family:var(--jp);font-weight:900;font-size:14px;letter-spacing:.06em;color:var(--ink);border-bottom:1.5px solid var(--ink);pointer-events:auto;transform:none}
+.mo #program .plist__no{position:absolute;top:18px;left:0;font-size:13px;color:var(--ink)}
+.mo #program .plist__verb{display:block;margin:auto 0 0;padding:0;background:none;clip-path:none;font-family:var(--min);font-weight:800;font-size:clamp(110px,24vw,300px);line-height:1;letter-spacing:.02em;color:var(--cd);transform:translateY(40px);opacity:0;transition:transform .7s var(--ease),opacity .5s var(--ease)}
+.mo #program .v-watch .plist__verb{font-size:clamp(66px,14vw,180px);white-space:nowrap}
+.mo #program li.is-on .plist__verb{transform:none;opacity:1}
+.mo #program .plist__ttl{margin-top:22px;font-size:clamp(22px,2.6vw,30px);color:var(--ink)}
+.mo #program .plist__ttl small{color:#3a3238}
+.mo #program .plist__meta{margin-top:6px;font-size:14px;color:var(--ink)}
+.mo #program .pdots{display:flex;gap:16px;position:absolute;top:88px;right:max(20px,calc((100vw - var(--wrap)) / 2 + 20px));font-family:var(--en);font-style:italic;font-weight:700;font-size:14px;letter-spacing:.08em;color:rgba(31,28,34,.4)}
+.mo #program .pdots span.is-on{color:var(--ink);border-bottom:2px solid var(--ink)}
+@media (max-width:759px){
+  .mo #program>.wrap{padding-top:72px;padding-bottom:84px}
+  .mo #program .mh--one{font-size:calc((100vw - 160px) / 14.5)}
+  .mo #program .pdots{top:76px;gap:10px;font-size:12px}
+  .mo #program .plist__verb{font-size:30vw}
+  .mo #program .v-watch .plist__verb{font-size:14vw}
+  .mo #program .plist__ttl{margin-top:14px}
+}
