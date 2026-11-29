@@ -118,6 +118,15 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
   var pg = document.getElementById('program');
   if (reduce || (!zm && !pg)) return;
   document.documentElement.classList.add('mo');
+  // 文字の場面：画面に入るたびに「ドーン」と出す（完全に出たら戻して、次もう一度）
+  if (zm && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.intersectionRatio >= 0.25) zm.classList.add('is-go');
+        else if (!e.isIntersecting) zm.classList.remove('is-go');
+      });
+    }, { threshold: [0, 0.25] }).observe(zm);
+  } else if (zm) zm.classList.add('is-go');
   var items = pg ? pg.querySelectorAll('.plist > li') : [];
   var dots = pg ? pg.querySelectorAll('.pdots span') : [];
   var bgs = pg ? pg.querySelectorAll('.pbg figure') : [];
@@ -162,10 +171,12 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
     ticking = false;
     if (zm) {
       var p = prog(zm);
-      var g = clamp(p / 0.45);
-      g = 1 - Math.pow(1 - g, 3);
+      // 0〜0.12：「来れば 会える。学べる。」を見せる → 0.12〜0.36：文字が手前に抜ける
+      // 0.22〜0.62：4人の帯が差し込む → 0.68〜0.9：「この4人に会える1日。」
+      zm.style.setProperty('--a', clamp((p - 0.12) / 0.24).toFixed(4));
+      var g = clamp((p - 0.22) / 0.4);
       zm.style.setProperty('--g', g.toFixed(4));
-      zm.style.setProperty('--t', clamp((p - 0.6) / 0.25).toFixed(4));
+      zm.style.setProperty('--t', clamp((p - 0.68) / 0.22).toFixed(4));
     }
     if (pg && items.length) {
       var pr = pg.getBoundingClientRect();

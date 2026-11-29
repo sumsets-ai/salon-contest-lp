@@ -622,7 +622,7 @@ ol,ul{list-style:none}
 .zm__s{margin-top:16px;font-size:15px;font-weight:700;color:#ece4ea}
 .zm__link{display:inline-block;margin-top:20px;padding:6px 0;font-weight:900;font-size:14px;letter-spacing:.06em;text-decoration:none;border-bottom:1.5px solid var(--gold);color:#fff}
 .zm__link::after{content:" →";font-family:var(--en);color:var(--gold)}
-.mo .zm{height:290svh}
+.mo .zm{height:340svh}
 .mo .zm__stage{position:sticky;top:0;height:100svh;min-height:0}
 
 /* ===================== v6.8：講師4名を前に出す ===================== */
@@ -728,3 +728,35 @@ ol,ul{list-style:none}
   .mo #program .plist a::after{margin-top:16px;padding:9px 18px}
 }
 @media (prefers-reduced-motion:reduce){.mo #program *{transition:none!important;animation:none!important}}
+
+/* ===================== v6.9：「来れば 会える。学べる。」→ 4人の帯が差し込む ===================== */
+/* --a：文字が手前に抜ける 0→1 ／ --g：帯が差し込む 0→1 ／ --t：最後の文字 0→1 */
+.zm{--a:1}
+.zm__ph{transform:none;outline:0}
+.zm__sl{--gi:clamp(0,calc((var(--g) - var(--i) * .12) / .64),1);transform:translateY(calc((1 - var(--gi)) * var(--dir) * 104%))}
+/* 文字の場面（動きのない表示では、帯の上に見出しとして出す） */
+.zm__in{position:relative;z-index:1;margin:0;padding:72px 20px 40px;text-align:center;font-family:var(--min);font-weight:800;line-height:1.1;color:#fff;background:var(--dark)}
+.zm__in1{display:block;font-size:clamp(22px,3vw,36px);letter-spacing:.4em;color:var(--gold);margin-bottom:.4em;padding-left:.4em}
+.zm__in2{display:block;font-size:clamp(52px,10.5vw,150px);letter-spacing:.04em;white-space:nowrap}
+.zm__in2 span{display:inline-block}
+.zm__in2 span+span{margin-left:.25em;background:linear-gradient(100deg,#f3dfa8 0%,var(--gold) 45%,#f0b9b3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mo .zm__in{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px;background:radial-gradient(60% 50% at 50% 50%,rgba(201,163,90,.14),transparent 70%),var(--dark);opacity:calc(1 - var(--a));transform:scale(calc(1 + var(--a) * .7));filter:blur(calc(var(--a) * 10px));pointer-events:none;will-change:transform,opacity}
+@media (max-width:759px){
+  .zm__in2{white-space:normal;font-size:clamp(56px,19vw,92px);line-height:1.15}
+  .zm__in2 span{white-space:nowrap}
+  .zm__in2 span{display:block}
+  .zm__in2 span+span{margin-left:0}
+  .zm__sl{transform:translateX(calc((1 - var(--gi)) * var(--dir) * 104%))}
+}
+/* ドーン：画面に入ったとき、1行ずつ大きく叩きつける */
+@media (prefers-reduced-motion:no-preference){
+  .mo .zm__in1,.mo .zm__in2 span{opacity:0}
+  .mo .zm.is-go .zm__in1{animation:slamS .7s cubic-bezier(.2,.9,.25,1) .05s both}
+  .mo .zm.is-go .zm__in2 span:nth-child(1){animation:slam .8s cubic-bezier(.2,.9,.25,1) .35s both}
+  .mo .zm.is-go .zm__in2 span:nth-child(2){animation:slam .8s cubic-bezier(.2,.9,.25,1) .75s both}
+}
+@keyframes slam{0%{opacity:0;transform:scale(1.9);filter:blur(14px)}60%{opacity:1;transform:scale(.97);filter:blur(0)}100%{opacity:1;transform:none}}
+@keyframes slamS{0%{opacity:0;letter-spacing:1.2em}100%{opacity:1;letter-spacing:.4em}}
+/* 動きのない表示：文字 → 帯の写真（下に見出し）の順に縦に並べる */
+html:not(.mo) .zm__stage{display:flex;flex-direction:column;height:auto;min-height:0}
+html:not(.mo) .zm__ph{position:relative;inset:auto;flex:none;height:min(86svh,720px);margin:0}
