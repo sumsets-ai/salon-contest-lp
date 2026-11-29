@@ -783,3 +783,11 @@ html:not(.mo) .zm__ph{position:relative;inset:auto;flex:none;height:min(86svh,72
 .mo #program li.is-on .plist__catch{opacity:1;transform:none}
 .mo #program .plist__catch+.plist__ttl{margin-top:8px}
 @media (max-width:759px){.mo #program .plist__catch{margin-top:10px;font-size:8.6vw}}
+
+/* v7.5 吉川先生の実践セミナー（企画書ver2） */
+.live{margin-top:22px;padding:16px 18px;border-left:3px solid var(--learn,#a99ed3);background:rgba(169,158,211,.12)}
+.live p{font-size:14px;line-height:1.9}
+.live p+p{margin-top:6px}
+.live__hd{font-weight:700}
+.live__hd b{display:block;font-size:17px}
+.live .small{font-size:12.5px;color:#7a7279}
