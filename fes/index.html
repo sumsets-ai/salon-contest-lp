@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700;1,800&family=Noto+Sans+JP:wght@400;500;700;900&family=Pinyon+Script&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6.7">
+<link rel="stylesheet" href="style.css?v=6.9">
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -85,24 +85,47 @@
       </div>
     </div>
     <div class="hk__right">
-      <figure class="hk__photo"><img src="assets/nakamura-full.jpg" width="698" height="860" alt="トロフィーとビション・フリーゼを抱える中村 健太 氏" fetchpriority="high"></figure>
-      <div class="hk__under">
-        <div class="hk__cap"><span>SPECIAL SEMINAR</span><b>中村 健太<small>氏</small></b><p>全米大会 LA ピュアブリードクラス 1位<em class="chk">確認中</em></p></div>
-        <div class="hk__judges"><span class="hk__judges-row"><img src="assets/judge-yoshikawa.jpg" width="336" height="336" alt="吉川 雅人 先生"><img src="assets/judge-shida.jpg" width="336" height="336" alt="志田 康正 先生"><img src="assets/judge-takahashi.jpg" width="336" height="336" alt="高橋 伸枝 先生"></span><p><b>GROOM ONE</b>審査員</p></div>
+      <!-- 講師4名が横にスライドし続ける（下の丸い顔写真で選べる） -->
+      <div class="hs" aria-roledescription="carousel" aria-label="この日に会える講師陣">
+        <div class="hk__photo hs__win">
+          <figure class="hs__sl is-on"><img src="assets/nakamura-full.jpg" width="698" height="860" alt="トロフィーとビション・フリーゼを抱える中村 健太 氏" fetchpriority="high"></figure>
+          <figure class="hs__sl"><img src="assets/yoshikawa-portrait.jpg" width="939" height="1174" alt="犬を整える吉川 雅人 先生" loading="lazy"></figure>
+          <figure class="hs__sl hs__sl--shida"><img src="assets/judge-shida.jpg" width="336" height="336" alt="2頭のプードルと並ぶ志田 康正 先生" loading="lazy"></figure>
+          <figure class="hs__sl hs__sl--takahashi"><img src="assets/judge-takahashi.jpg" width="336" height="336" alt="トイ・プードルを抱く高橋 伸枝 先生" loading="lazy"></figure>
+        </div>
+        <div class="hk__under">
+          <div class="hs__caps" aria-live="polite">
+            <div class="hk__cap hs__cap is-on"><span>SPECIAL SEMINAR</span><b>中村 健太<small>氏</small></b><p>全米大会 LA ピュアブリードクラス 1位<em class="chk">確認中</em></p></div>
+            <div class="hk__cap hs__cap hs__cap--judge"><span>GROOM ONE 審査員</span><b>吉川 雅人<small>先生</small></b><p>BUBBLES DOG／NEXT GROOMER 担当<em class="chk">予定</em></p></div>
+            <div class="hk__cap hs__cap hs__cap--judge"><span>GROOM ONE 審査員</span><b>志田 康正<small>先生</small></b><p>Dog Salon 志田／RISING・SALON PRO 担当<em class="chk">予定</em></p></div>
+            <div class="hk__cap hs__cap hs__cap--judge"><span>GROOM ONE 審査員</span><b>高橋 伸枝<small>先生</small></b><p>Dog Berry／RISING・SALON PRO 担当<em class="chk">予定</em></p></div>
+          </div>
+          <div class="hk__judges"><span class="hk__judges-row">
+            <button class="hs__dot is-on" type="button" aria-label="中村 健太 氏を表示" aria-current="true"><img src="assets/nakamura-full.jpg" width="698" height="860" alt=""></button>
+            <button class="hs__dot" type="button" aria-label="吉川 雅人 先生を表示"><img src="assets/judge-yoshikawa.jpg" width="336" height="336" alt=""></button>
+            <button class="hs__dot" type="button" aria-label="志田 康正 先生を表示"><img src="assets/judge-shida.jpg" width="336" height="336" alt=""></button>
+            <button class="hs__dot" type="button" aria-label="高橋 伸枝 先生を表示"><img src="assets/judge-takahashi.jpg" width="336" height="336" alt=""></button>
+          </span><p><b>4 GROOMERS</b>この日の講師陣</p></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ========== ① 写真が画面いっぱいに広がる（スクロールに合わせて） ========== -->
-<section class="zm" aria-label="特別セミナーのご案内">
+<section class="zm" aria-label="この日に会える4人の講師">
   <div class="zm__stage">
-    <figure class="zm__ph"><img src="assets/nakamura.jpg" width="1086" height="1027" alt="トロフィーとビション・フリーゼを抱える中村 健太 氏" loading="lazy"></figure>
+    <div class="zm__ph">
+      <figure class="zm__sl v-learn"><img src="assets/nakamura-full.jpg" width="698" height="860" alt="中村 健太 氏" loading="lazy"><figcaption><small>SPECIAL SEMINAR</small>中村 健太</figcaption></figure>
+      <figure class="zm__sl v-watch zm__sl--yoshikawa"><img src="assets/yoshikawa-portrait.jpg" width="939" height="1174" alt="吉川 雅人 先生" loading="lazy"><figcaption><small>GROOM ONE 審査員</small>吉川 雅人</figcaption></figure>
+      <figure class="zm__sl v-watch zm__sl--shida"><img src="assets/judge-shida.jpg" width="336" height="336" alt="志田 康正 先生" loading="lazy"><figcaption><small>GROOM ONE 審査員</small>志田 康正</figcaption></figure>
+      <figure class="zm__sl v-watch zm__sl--takahashi"><img src="assets/judge-takahashi.jpg" width="336" height="336" alt="高橋 伸枝 先生" loading="lazy"><figcaption><small>GROOM ONE 審査員</small>高橋 伸枝</figcaption></figure>
+    </div>
     <div class="zm__txt">
-      <p class="zm__k">SPECIAL SEMINAR<span>2027.3.11 NAGOYA</span></p>
-      <p class="zm__h">世界で勝った<br>ハサミさばきを<br>目の前で。</p>
-      <p class="zm__s">全米大会1位・中村 健太 氏の実犬カット<em class="chk">確認中</em></p>
-      <a class="zm__link" href="#seminar">特別セミナーをくわしく見る</a>
+      <p class="zm__k">4 GROOMERS<span>2027.3.11 NAGOYA</span></p>
+      <p class="zm__h">この4人に<br>会える1日。</p>
+      <p class="zm__s">全米1位・中村 健太 氏の実犬カットと<br>3名の先生が審査するGROOM ONE</p>
+      <a class="zm__link" href="#people">講師陣をくわしく見る</a>
     </div>
   </div>
 </section>
@@ -111,6 +134,12 @@
 <div class="cut cut--paper" aria-hidden="true"><div class="cut__in"><span class="cut__line"></span><span class="cut__done"></span><span class="cut__sc"><svg viewBox="0 0 24 24" width="24" height="24"><g class="blade blade--a"><circle cx="6" cy="6" r="3"/><path d="M8.6 7.5 21 17.4"/></g><g class="blade blade--b"><circle cx="6" cy="18" r="3"/><path d="M8.6 16.5 21 6.6"/></g></svg></span></div></div>
 <section class="paper fade" id="program">
   <div class="wrap">
+    <div class="pbg" aria-hidden="true">
+      <figure><img src="assets/seminar-blur.jpg" width="1164" height="873" alt="" loading="lazy"></figure>
+      <figure><img src="assets/yoshikawa-1.jpg" width="1280" height="853" alt="" loading="lazy"></figure>
+      <figure><img src="assets/sale-blur.jpg" width="1167" height="875" alt="" loading="lazy"></figure>
+      <figure><img src="assets/yoshikawa-3.jpg" width="1280" height="853" alt="" loading="lazy"></figure>
+    </div>
     <h2 class="mh mh--one">この日の、4つのプログラム。</h2>
     <ol class="plist st">
       <li class="v-learn"><a href="#seminar">
@@ -531,6 +560,6 @@
 <a class="float is-hide" href="#entry">無料で来場登録<small>当日粗品プレゼント（数量限定）</small></a>
 <a class="totop" href="#top" aria-label="ページの先頭へ戻る"><span aria-hidden="true">↑</span>TOP</a>
 
-<script src="script.js?v=5.6"></script>
+<script src="script.js?v=5.8"></script>
 </body>
 </html>

@@ -66,6 +66,51 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
   setTimeout(function () { if (!alive) els.forEach(function (e) { e.classList.add('is-in'); }); }, 2500);
 })();
 
+// 最初の画面：講師4名の写真と肩書きが、右から左へ自動で切り替わり続ける
+// 丸い顔写真を押すとその人に切り替わる。マウスを乗せている間・画面外・動きを減らす設定では自動で進めない
+(function () {
+  var hs = document.querySelector('.hs');
+  if (!hs) return;
+  var sl = hs.querySelectorAll('.hs__sl');
+  var caps = hs.querySelectorAll('.hs__cap');
+  var dots = hs.querySelectorAll('.hs__dot');
+  var n = sl.length, cur = 0, timer = null, hover = false, seen = true;
+  var WAIT = 3800;
+  function go(k) {
+    k = (k + n) % n;
+    if (k === cur) return;
+    var prev = sl[cur];
+    prev.classList.remove('is-on');
+    prev.classList.add('is-out');
+    setTimeout(function () { if (!prev.classList.contains('is-on')) prev.classList.remove('is-out'); }, 900);
+    var next = sl[k];
+    next.classList.remove('is-out');
+    void next.offsetWidth; // 右端に戻してから入れる
+    next.classList.add('is-on');
+    for (var i = 0; i < n; i++) {
+      caps[i] && caps[i].classList.toggle('is-on', i === k);
+      if (dots[i]) { dots[i].classList.toggle('is-on', i === k); dots[i].setAttribute('aria-current', i === k ? 'true' : 'false'); }
+    }
+    cur = k;
+  }
+  function stop() { clearInterval(timer); timer = null; }
+  function start() {
+    stop();
+    if (reduce || hover || !seen || document.hidden) return;
+    timer = setInterval(function () { go(cur + 1); }, WAIT);
+  }
+  dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); start(); }); });
+  hs.addEventListener('mouseenter', function () { hover = true; stop(); });
+  hs.addEventListener('mouseleave', function () { hover = false; start(); });
+  hs.addEventListener('focusin', function (e) { var kb = true; try { kb = e.target.matches(':focus-visible'); } catch (x) {} if (kb) { hover = true; stop(); } });
+  hs.addEventListener('focusout', function () { hover = false; start(); });
+  document.addEventListener('visibilitychange', start);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; start(); }).observe(hs);
+  }
+  start();
+})();
+
 // スクロールに合わせた2つの大きな動き（動きを減らす設定の人には出さない）
 // ① 写真が画面いっぱいに広がる ② 4つのプログラムが画面いっぱいの文字と色で切り替わる
 (function () {
@@ -75,6 +120,21 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
   document.documentElement.classList.add('mo');
   var items = pg ? pg.querySelectorAll('.plist > li') : [];
   var dots = pg ? pg.querySelectorAll('.pdots span') : [];
+  var bgs = pg ? pg.querySelectorAll('.pbg figure') : [];
+  // 大きな文字を1文字ずつに分ける（下から順に立ち上げるため）
+  if (pg) pg.querySelectorAll('.plist__verb').forEach(function (v) {
+    var t = v.textContent;
+    v.setAttribute('aria-label', t);
+    v.innerHTML = '';
+    Array.prototype.forEach.call(t, function (c, k) {
+      var s = document.createElement('span');
+      s.className = 'ch';
+      s.setAttribute('aria-hidden', 'true');
+      s.style.setProperty('--k', k);
+      s.textContent = c;
+      v.appendChild(s);
+    });
+  });
   var cur = -1;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function prog(el) {
@@ -84,24 +144,45 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
   }
   function setOn(i) {
     if (i === cur) return;
+    var prev = cur;
     cur = i;
     pg.classList.remove('on-0', 'on-1', 'on-2', 'on-3');
     pg.classList.add('on-' + i);
     for (var k = 0; k < items.length; k++) {
       items[k].classList.toggle('is-on', k === i);
       if (dots[k]) dots[k].classList.toggle('is-on', k === i);
+      if (bgs[k]) {
+        // ひとつ前の写真は下に残し、その上で新しい写真が中央から開く
+        bgs[k].classList.toggle('is-prev', k === prev);
+        bgs[k].classList.toggle('is-on', k === i);
+      }
     }
   }
   function update() {
     ticking = false;
     if (zm) {
       var p = prog(zm);
-      var g = clamp(p / 0.55);
+      var g = clamp(p / 0.45);
       g = 1 - Math.pow(1 - g, 3);
       zm.style.setProperty('--g', g.toFixed(4));
-      zm.style.setProperty('--t', clamp((p - 0.45) / 0.3).toFixed(4));
+      zm.style.setProperty('--t', clamp((p - 0.6) / 0.25).toFixed(4));
     }
-    if (pg && items.length) setOn(Math.min(items.length - 1, Math.floor(prog(pg) * items.length)));
+    if (pg && items.length) {
+      var pr = pg.getBoundingClientRect();
+      if (pr.top > innerHeight * 0.45 || pr.bottom < innerHeight * 0.3) {
+        // 画面に来ていない間はリセットして、来たときに最初から動かす
+        if (cur !== -1) {
+          cur = -1;
+          for (var k = 0; k < items.length; k++) {
+            items[k].classList.remove('is-on');
+            if (dots[k]) dots[k].classList.remove('is-on');
+            if (bgs[k]) bgs[k].classList.remove('is-on', 'is-prev');
+          }
+        }
+      } else {
+        setOn(Math.min(items.length - 1, Math.floor(prog(pg) * items.length)));
+      }
+    }
   }
   var ticking = false;
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
