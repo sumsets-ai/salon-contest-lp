@@ -791,3 +791,8 @@ html:not(.mo) .zm__ph{position:relative;inset:auto;flex:none;height:min(86svh,72
 .live__hd{font-weight:700}
 .live__hd b{display:block;font-size:17px}
 .live .small{font-size:12.5px;color:#7a7279}
+
+/* v7.6 企画・運営パートナー（Lulu dog trimming） */
+.foot__org--sub{margin-top:22px}
+.foot__plate--sub{padding:10px 14px;border-radius:8px}
+.foot__plate--sub img{width:120px}
