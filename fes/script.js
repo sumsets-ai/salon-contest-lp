@@ -128,7 +128,8 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
     }, { threshold: [0, 0.25] }).observe(zm);
   } else if (zm) zm.classList.add('is-go');
   var items = pg ? pg.querySelectorAll('.plist > li') : [];
-  var dots = pg ? pg.querySelectorAll('.pdots span') : [];
+  var dots = pg ? pg.querySelectorAll('.pdots button') : [];
+  var nextT = pg ? pg.querySelector('.pnext__t') : null;
   var bgs = pg ? pg.querySelectorAll('.pbg figure') : [];
   // 大きな文字を1文字ずつに分ける（下から順に立ち上げるため）
   if (pg) pg.querySelectorAll('.plist__verb').forEach(function (v) {
@@ -167,6 +168,24 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
       }
     }
   }
+  // 「次は〇〇」の文字
+  function setNext(i) {
+    if (!nextT) return;
+    var nv = items[i + 1] && items[i + 1].querySelector('.plist__verb');
+    nextT.textContent = nv ? '次は ' + (nv.getAttribute('aria-label') || nv.textContent) : 'このまま下へ';
+  }
+  // バーの満ち具合（今の項目は途中まで、前の項目は満タン）
+  function setFill(x) {
+    for (var k = 0; k < dots.length; k++) dots[k].style.setProperty('--f', Math.max(0, Math.min(1, x - k)).toFixed(3));
+  }
+  // 番号を押すと、その項目の位置まで移動
+  if (pg) dots.forEach(function (d, k) {
+    d.addEventListener('click', function () {
+      var span = pg.offsetHeight - innerHeight;
+      var y = pg.getBoundingClientRect().top + scrollY + span * (k + 0.08) / items.length;
+      scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
   function update() {
     ticking = false;
     if (zm) {
@@ -191,7 +210,10 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
           }
         }
       } else {
-        setOn(Math.min(items.length - 1, Math.floor(prog(pg) * items.length)));
+        var px = prog(pg) * items.length;
+        setOn(Math.min(items.length - 1, Math.floor(px)));
+        setNext(cur);
+        setFill(px);
       }
     }
   }

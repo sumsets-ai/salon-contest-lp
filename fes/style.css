@@ -682,7 +682,7 @@ ol,ul{list-style:none}
 @media (prefers-reduced-motion:reduce){.hs__sl,.hs__sl.is-on,.hs__sl.is-out,.hs__cap{transition:none!important}}
 
 /* ② 4つのプログラム：写真が画面いっぱいに切り替わる（扉のように中央から開く）＋巨大な文字が1文字ずつ立ち上がる */
-.pdots,.pbg{display:none}
+.pnav,.pbg{display:none}
 .mo .cut:has(+ #program){--bg:var(--dark);--cl:#2e2a31;--cc:var(--pink)}
 .mo #program{padding:0;height:calc(100svh + 4 * 80svh);background:var(--dark)}
 .mo #program.on-0{--sc:var(--learn)}.mo #program.on-1{--sc:var(--watch)}.mo #program.on-2{--sc:var(--buy)}.mo #program.on-3{--sc:var(--talk)}
@@ -715,13 +715,9 @@ ol,ul{list-style:none}
 .mo #program .plist__ttl{margin-top:18px;font-size:clamp(22px,2.6vw,30px);color:#fff}
 .mo #program .plist__ttl small{color:rgba(255,255,255,.78)}
 .mo #program .plist__meta{margin-top:6px;font-size:14px;color:#fff}
-.mo #program .pdots{display:flex;gap:16px;position:absolute;top:88px;right:max(20px,calc((100vw - var(--wrap)) / 2 + 20px));font-family:var(--en);font-style:italic;font-weight:700;font-size:14px;letter-spacing:.08em;color:rgba(255,255,255,.45)}
-.mo #program .pdots span{padding-bottom:3px;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
-.mo #program .pdots span.is-on{color:#fff;border-color:var(--sc)}
 @media (max-width:759px){
   .mo #program>.wrap{padding-top:72px;padding-bottom:92px}
   .mo #program .mh--one{font-size:calc((100vw - 160px) / 14.5)}
-  .mo #program .pdots{top:76px;gap:10px;font-size:12px}
   .mo #program .plist__verb{font-size:29vw}
   .mo #program .v-watch .plist__verb{font-size:14vw}
   .mo #program .plist__ttl{margin-top:12px}
@@ -760,3 +756,24 @@ ol,ul{list-style:none}
 /* 動きのない表示：文字 → 帯の写真（下に見出し）の順に縦に並べる */
 html:not(.mo) .zm__stage{display:flex;flex-direction:column;height:auto;min-height:0}
 html:not(.mo) .zm__ph{position:relative;inset:auto;flex:none;height:min(86svh,720px);margin:0}
+
+/* v7.2：② の進み具合を見せる（4本のバーがスクロールで満ちる＋「次は〇〇」） */
+.mo #program{height:calc(100svh + 4 * 70svh)}
+.mo #program .pnav{display:block;position:absolute;z-index:5;top:86px;right:max(20px,calc((100vw - var(--wrap)) / 2 + 20px));width:min(340px,40vw)}
+.mo #program .pdots{display:flex;gap:6px;margin:0}
+.mo #program .pdots button{--f:0;position:relative;flex:1;padding:0 0 9px;border:0;background:none;text-align:left;font-family:var(--en);font-style:italic;font-weight:700;font-size:13px;letter-spacing:.08em;color:rgba(255,255,255,.5);cursor:pointer;transition:color .3s}
+.mo #program .pdots button::before,.mo #program .pdots button::after{content:"";position:absolute;left:0;bottom:0;height:3px;border-radius:2px}
+.mo #program .pdots button::before{right:0;background:rgba(255,255,255,.25)}
+.mo #program .pdots button::after{width:calc(var(--f) * 100%);background:var(--sc,#fff)}
+.mo #program .pdots button.is-on{color:#fff}
+.mo #program .pnext{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.88)}
+.mo #program .pnext i{font-style:normal;font-family:var(--en);font-size:16px;line-height:1;display:inline-block}
+@media (prefers-reduced-motion:no-preference){.mo #program .pnext i{animation:pbob 1.4s ease-in-out infinite}}
+@keyframes pbob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+@media (max-width:759px){
+  .mo #program{height:calc(100svh + 4 * 50svh)}
+  .mo #program>.wrap{padding-top:134px}
+  .mo #program .pnav{top:66px;left:20px;right:20px;width:auto}
+  .mo #program .mh--one{font-size:calc((100vw - 40px) / 14.5)}
+  .mo #program .pnext{margin-top:8px;font-size:12px}
+}
