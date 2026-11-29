@@ -703,8 +703,6 @@ ol,ul{list-style:none}
 .mo #program .plist>li.is-on{opacity:1}
 .mo #program .plist a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:0 0 8px;border:0;background:none!important;box-shadow:none!important;transform:none!important;pointer-events:none;color:#fff}
 .mo #program .plist a::before{display:none}
-.mo #program .plist a::after{content:"くわしく見る  →";align-self:flex-start;margin-top:22px;padding:11px 22px;font-family:var(--jp);font-weight:900;font-size:14px;letter-spacing:.06em;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:auto;transform:none;transition:background .25s var(--ease),color .25s var(--ease)}
-.mo #program .plist a:hover::after{background:#fff;color:var(--ink)}
 .mo #program .plist__no{position:absolute;top:18px;left:0;font-size:13px;color:var(--c)}
 .mo #program .plist__verb{display:block;margin:auto 0 0;padding:0 0 .06em;overflow:hidden;background:none;clip-path:none;font-family:var(--min);font-weight:800;font-size:clamp(110px,21vw,270px);line-height:1.02;letter-spacing:.03em;color:#fff;white-space:nowrap;text-shadow:0 12px 60px rgba(0,0,0,.35)}
 .mo #program .v-watch .plist__verb{font-size:clamp(64px,13vw,170px)}
@@ -721,7 +719,6 @@ ol,ul{list-style:none}
   .mo #program .plist__verb{font-size:29vw}
   .mo #program .v-watch .plist__verb{font-size:14vw}
   .mo #program .plist__ttl{margin-top:12px}
-  .mo #program .plist a::after{margin-top:16px;padding:9px 18px}
 }
 @media (prefers-reduced-motion:reduce){.mo #program *{transition:none!important;animation:none!important}}
 
@@ -777,3 +774,6 @@ html:not(.mo) .zm__ph{position:relative;inset:auto;flex:none;height:min(86svh,72
   .mo #program .mh--one{font-size:calc((100vw - 40px) / 14.5)}
   .mo #program .pnext{margin-top:8px;font-size:12px}
 }
+
+/* v7.3：② の「くわしく見る」は出さない（スクロール中に触れて飛んでしまうため） */
+.mo #program .plist a::after{display:none}
