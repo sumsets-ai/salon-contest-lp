@@ -277,3 +277,170 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', function () { if (opener) opener.focus(); });
 })();
+
+// ===== 協賛企業 =====
+// 企業が決まったら、この一覧に1社1行を足し、ロゴ画像を assets/sponsors/ に置く。
+// size：3＝いちばん大きく（1社）／2＝大きく／1＝標準。ページには大きさだけが出て、プラン名は出ない。
+// 並び順：大きい順。同じ大きさの中では、この一覧に書いた順。
+// sample:true の行は「掲載予定」の空き枠として出る（本物の企業を入れたら消す）。
+var SPONSORS = [
+  // 書き方の例：
+  // { size: 2, name: '株式会社〇〇', logo: 'assets/sponsors/xxx.png', comment: 'ひと言コメント', tryit: '当日試せるもの', floor: '7F 702', url: 'https://example.com/' },
+  { size: 3, sample: true },
+  { size: 2, sample: true }, { size: 2, sample: true }, { size: 2, sample: true },
+  { size: 1, sample: true }, { size: 1, sample: true }, { size: 1, sample: true }, { size: 1, sample: true }, { size: 1, sample: true }
+];
+
+(function () {
+  var list = document.getElementById('sp-list');
+  if (!list) return;
+  var items = SPONSORS.map(function (s, i) { s._i = i; return s; })
+    .sort(function (a, b) { return (b.size - a.size) || (a._i - b._i); });
+  var dlg = document.getElementById('spm');
+  var body = dlg && dlg.querySelector('.spm__body');
+  var opener = null;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function face(s) {
+    // ロゴ（無ければ社名、空き枠なら「掲載予定」）
+    if (s.sample) { var p = el('span', 'sp__ph'); p.appendChild(el('small', '', '協賛企業')); p.appendChild(el('b', '', 'ロゴ掲載予定')); return p; }
+    if (s.logo) { var im = el('img'); im.src = s.logo; im.alt = s.name || ''; im.loading = 'lazy'; return im; }
+    return el('span', 'sp__name', s.name || '');
+  }
+  function open(s, btn) {
+    if (!dlg || typeof dlg.showModal !== 'function') { if (s.url) window.open(s.url, '_blank', 'noopener'); return; }
+    opener = btn;
+    body.innerHTML = '';
+    var top = el('div', 'spm__logo'); top.appendChild(face(s)); body.appendChild(top);
+    var h = el('h3', 'spm__name', s.sample ? '協賛企業（掲載準備中）' : (s.name || ''));
+    h.id = 'spm-name'; body.appendChild(h);
+    if (s.sample) {
+      body.appendChild(el('p', 'spm__comment', '決まりしだい、会社の紹介と「当日ここで試せるもの」をここに載せます。'));
+    } else {
+      if (s.comment) body.appendChild(el('p', 'spm__comment', s.comment));
+      var dl = el('dl', 'spm__rows');
+      [['当日試せるもの', s.tryit], ['ブース', s.floor]].forEach(function (r) {
+        if (!r[1]) return;
+        var d = el('div'); d.appendChild(el('dt', '', r[0])); d.appendChild(el('dd', '', r[1])); dl.appendChild(d);
+      });
+      if (dl.children.length) body.appendChild(dl);
+      if (s.url) { var a = el('a', 'spm__link', '公式サイトを見る ↗'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; body.appendChild(a); }
+    }
+    dlg.showModal();
+  }
+
+  var rows = {};
+  items.forEach(function (s, k) {
+    var row = rows[s.size];
+    if (!row) { row = rows[s.size] = el('div', 'sp__row sp__row--' + s.size); list.appendChild(row); }
+    var b = el('button', 'sp__it' + (s.sample ? ' is-sample' : ''));
+    b.type = 'button';
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.setAttribute('aria-label', (s.sample ? '協賛企業（掲載予定）' : (s.name || '協賛企業')) + 'の紹介を開く');
+    b.style.setProperty('--d', (k * 0.07).toFixed(2) + 's');
+    b.appendChild(face(s));
+    b.addEventListener('click', function () { open(s, b); });
+    row.appendChild(b);
+  });
+
+  // フッター：小さく一列
+  var fs = document.getElementById('foot-sp');
+  if (fs && items.length) {
+    var fr = fs.querySelector('.foot__sprow');
+    items.forEach(function (s) {
+      var c = el('span', 'foot__spit' + (s.sample ? ' is-sample' : ''));
+      if (s.sample) c.textContent = '掲載予定';
+      else if (s.logo) { var im = el('img'); im.src = s.logo; im.alt = s.name || ''; im.loading = 'lazy'; c.appendChild(im); }
+      else c.textContent = s.name || '';
+      fr.appendChild(c);
+    });
+    fs.hidden = false;
+  }
+
+  if (dlg) {
+    dlg.querySelector('.spm__close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { if (opener) opener.focus(); });
+  }
+})();
+
+// ===== QUEST GROOMER の動画：画面に入ったら音なしで1本ずつ順番に流す =====
+// マウスを乗せた（またはキーボードで選んだ）カードに切り替わる。押すと大きく音ありで見る。
+(function () {
+  var list = document.querySelector('.qr__list');
+  if (!list) return;
+  var cards = Array.prototype.slice.call(list.querySelectorAll('.qr__card'));
+  var vids = cards.map(function (c) { return c.querySelector('video'); });
+  var cur = 0, seen = false;
+  function play(i) {
+    vids.forEach(function (v, k) {
+      cards[k].classList.toggle('is-on', k === i && seen);
+      if (k !== i || !seen) { if (!v.paused) v.pause(); }
+    });
+    cur = i;
+    if (!seen || reduce) return;
+    var v = vids[i];
+    v.currentTime = 0;
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  }
+  vids.forEach(function (v, k) {
+    v.addEventListener('ended', function () {
+      if (k !== cur) return;
+      var n = (cur + 1) % vids.length;
+      play(n);
+      // スマホの横並び：次に流れる動画まで横に送る
+      if (list.scrollWidth > list.clientWidth + 4) list.scrollTo({ left: cards[n].parentNode.offsetLeft - list.firstElementChild.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+  cards.forEach(function (c, k) {
+    c.addEventListener('mouseenter', function () { if (k !== cur) play(k); });
+    c.addEventListener('focus', function () { if (k !== cur) play(k); });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var now = es[0].intersectionRatio >= 0.5;
+      if (now === seen) return;
+      seen = now;
+      play(cur);
+    }, { threshold: [0, 0.5] }).observe(list);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) vids[cur].pause(); else if (seen) play(cur); });
+
+  // 大きく音ありで見る
+  var dlg = document.getElementById('rv');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var big = dlg.querySelector('.rv__v');
+  var opener = null;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-reel]');
+    if (!b) return;
+    opener = b;
+    vids.forEach(function (v) { v.pause(); });
+    big.src = b.getAttribute('data-reel');
+    var po = b.querySelector('video');
+    if (po && po.getAttribute('poster')) big.poster = po.getAttribute('poster');
+    dlg.showModal();
+    var pr = big.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  });
+  dlg.querySelector('.rv__close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () {
+    big.pause(); big.removeAttribute('src'); big.load();
+    if (opener) opener.focus();
+    if (seen) play(cur);
+  });
+})();
+
+// 講師のプロフィールを閉じたら、中の動画も止める
+(function () {
+  var dlg = document.getElementById('pm');
+  if (!dlg) return;
+  dlg.addEventListener('close', function () { dlg.querySelectorAll('video').forEach(function (v) { v.pause(); }); });
+})();
