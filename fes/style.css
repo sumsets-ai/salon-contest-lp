@@ -917,3 +917,29 @@ html.js .rv[open]{animation:spmIn .35s var(--ease)}
 .pgrid figure{position:relative}
 .pgrid__mv{position:absolute;left:10px;top:10px;padding:3px 10px;background:rgba(10,8,12,.72);border:1px solid var(--gold);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em}
 .pm__video{grid-column:1/-1;display:block;width:auto;max-width:100%;height:min(64vh,560px);aspect-ratio:9/16;margin:0 auto;background:#000}
+
+/* ===== v7.9 申込みボタン：丸み・影・吹き出しで「押したくなる」形に（動きはそのまま） ===== */
+:root{--il-pink:#f39ab3;--il-blue:#8cc2ec;--il-grad:linear-gradient(100deg,var(--il-pink) 0%,#e9a9d0 45%,var(--il-blue) 100%)}
+/* 事前登録（IRODORI LIFEのロゴの、ピンク→水色のリボンの色） */
+.btn--pink,.bar__cta,.float{background:var(--il-grad);color:#2a1517}
+.btn--pink:hover,.bar__cta:hover,.float:hover{background:var(--il-grad);filter:brightness(1.06) saturate(1.08)}
+.btn--pink,.bar__cta,.float{transition:filter .3s var(--ease),transform .15s var(--ease),box-shadow .15s var(--ease)}
+/* 形：角を丸く、下に厚みのある影（押すと沈む） */
+.btn--pink,.btn--g1{border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.28),0 12px 26px -8px rgba(0,0,0,.45)}
+.btn--g1{box-shadow:0 4px 0 #7d5c22,0 12px 26px -8px rgba(201,163,90,.55),inset 0 0 0 1px rgba(255,255,255,.35)}
+.btn--pink{box-shadow:0 4px 0 #b4708a,0 12px 26px -8px rgba(243,154,179,.55)}
+.btn--pink:hover,.btn--g1:hover{transform:translateY(-2px)}
+.btn--pink:active,.btn--g1:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3),0 4px 10px -4px rgba(0,0,0,.4)}
+.btn--g1-lg,.btn--cta{border-radius:20px}
+.bar__cta,.bar__entry{border-radius:999px!important}
+.bar__cta{padding-left:18px;padding-right:18px;box-shadow:0 3px 0 #b4708a,0 8px 18px -6px rgba(243,154,179,.6)}
+.bar__cta:active{transform:translateY(2px);box-shadow:0 1px 0 #b4708a}
+.bar__entry{box-shadow:0 3px 0 #7d5c22,0 8px 18px -6px rgba(201,163,90,.5)}
+.float{border-radius:999px;box-shadow:0 4px 0 #b4708a,0 14px 30px -8px rgba(0,0,0,.45)}
+/* 吹き出し：小さい文字をボタンの上にのせる */
+.btn--cta{margin-top:18px;overflow:visible}
+.btn--cta small{position:absolute;left:22px;top:0;transform:translateY(-62%);margin:0!important;padding:4px 12px;border-radius:999px;background:#fff;color:#a8586a;font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1.4;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);opacity:1!important}
+.btn--cta small::after{content:"";position:absolute;left:18px;bottom:-5px;width:10px;height:10px;background:#fff;transform:rotate(45deg);border-radius:0 0 2px 0}
+.btn--cta{padding-top:20px;padding-bottom:18px;justify-content:center}
+/* GROOM ONEの大きいボタンは光が走るので、吹き出しにせず中に置いたまま */
+.btn--cta{min-width:min(352px,100%)}
