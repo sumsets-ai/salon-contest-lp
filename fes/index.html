@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700;1,800&family=Noto+Sans+JP:wght@400;500;700;900&family=Pinyon+Script&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8.1">
+<link rel="stylesheet" href="style.css?v=8.2">
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -62,7 +62,7 @@
 <section class="hk" id="top">
   <div class="hk__grid">
     <div class="hk__left">
-      <p class="hk__org"><small>主催</small><span class="hk__orgplate"><img src="assets/irodori-life-logo.png" width="1290" height="639" alt="株式会社 IRODORI LIFE"></span></p>
+      <p class="hk__org"><small>主催</small><button type="button" class="hk__orgplate js-host" aria-haspopup="dialog" aria-label="主催 株式会社 IRODORI LIFE の紹介を開く"><img src="assets/irodori-life-logo.png" width="1290" height="639" alt=""></button></p>
       <p class="hk__kicker">トリマーのための、年に一度のお祭り</p>
       <h1 class="hk__logo" translate="no" aria-label="IRODORI fes'27"><span aria-hidden="true"><span class="lt" style="--i:0">I</span><span class="lt" style="--i:1">R</span><span class="lt" style="--i:2">O</span><span class="lt" style="--i:3">D</span><span class="lt" style="--i:4">O</span><span class="lt" style="--i:5">R</span><span class="lt" style="--i:6">I</span> <i class="lt" style="--i:7">fes</i><b class="lt" style="--i:8">'27</b></span></h1>
       <p class="hk__catch">憧れに<br>会いに行こう。</p>
@@ -182,24 +182,6 @@
     <div class="pnav">
       <p class="pdots"><button type="button" aria-label="PROGRAM 01 学ぶへ">01</button><button type="button" aria-label="PROGRAM 02 見る・挑むへ">02</button><button type="button" aria-label="PROGRAM 03 試すへ">03</button><button type="button" aria-label="PROGRAM 04 話すへ">04</button></p>
       <p class="pnext" aria-hidden="true"><span class="pnext__t">スクロールで次へ</span><i>↓</i></p>
-    </div>
-  </div>
-</section>
-
-<!-- ========== 主催者あいさつ ========== -->
-<div class="cut cut--paper2" aria-hidden="true"><div class="cut__in"><span class="cut__line"></span><span class="cut__done"></span><span class="cut__sc"><svg viewBox="0 0 24 24" width="24" height="24"><g class="blade blade--a"><circle cx="6" cy="6" r="3"/><path d="M8.6 7.5 21 17.4"/></g><g class="blade blade--b"><circle cx="6" cy="18" r="3"/><path d="M8.6 16.5 21 6.6"/></g></svg></span></div></div>
-<section class="paper paper--2 fade" id="host">
-  <div class="wrap host">
-    <figure class="host__ph"><img src="assets/organizer.jpg" width="720" height="960" alt="両手の親指を立てて笑う、IRODORI LIFE 代表の梅田さん" loading="lazy"></figure>
-    <div class="host__txt">
-      <p class="host__k">主催者より</p>
-      <h2 class="mh">トリマーが主役の1日を、<br>名古屋につくります。</h2>
-      <p class="lead">憧れの技術を目の前で見る。気になっていた道具を試す。<br>同じ仕事をする仲間と話す。<br>そんな1日を届けたくて、IRODORI fes'27を開きます。<br>お取引のあるなしは関係ありません。<br>気軽に遊びに来てください。会場でお待ちしています。</p>
-      <p class="host__note">※メッセージは仮の文です（ご本人に確認中）</p>
-      <div class="host__sign">
-        <span class="host__plate"><img src="assets/irodori-life-logo.png" width="1290" height="639" alt="IRODORI LIFE" loading="lazy"></span>
-        <p><small>株式会社 IRODORI LIFE 代表</small><b>梅田</b><em class="chk">下のお名前 確認中</em></p>
-      </div>
     </div>
   </div>
 </section>
@@ -509,12 +491,24 @@
   </div>
 </section>
 
+<!-- ========== 主催者紹介（小さく） ========== -->
+<aside class="hostmini" aria-label="主催者の紹介">
+  <div class="wrap hostmini__in">
+    <img class="hostmini__ph" src="assets/organizer-face.jpg" width="400" height="400" alt="IRODORI LIFE 代表 梅田 友基さん" loading="lazy">
+    <div class="hostmini__txt">
+      <p class="hostmini__who"><small>主催</small><span class="nw">株式会社 IRODORI LIFE 代表</span>　<span class="nw">梅田 友基</span></p>
+      <p class="hostmini__msg">「せっかくなら、<span class="nw">思いっきり楽しみましょう！」</span></p>
+    </div>
+    <button type="button" class="hostmini__btn js-host" aria-haspopup="dialog">メッセージを読む</button>
+  </div>
+</aside>
+
 </main>
 
 <footer class="foot">
   <p class="foot__logo" translate="no">IRODORI <i>fes</i><b>'27</b></p>
   <p class="foot__date">2027.3.11 THU　名古屋</p>
-  <p class="foot__org"><small>主催</small><span class="foot__plate"><img src="assets/irodori-life-logo.png" width="1290" height="639" alt="IRODORI LIFE（いろとりどりのわくわくを）" loading="lazy"></span></p>
+  <p class="foot__org"><small>主催</small><button type="button" class="foot__plate js-host" aria-haspopup="dialog" aria-label="主催 株式会社 IRODORI LIFE の紹介を開く"><img src="assets/irodori-life-logo.png" width="1290" height="639" alt="" loading="lazy"></button></p>
   <p class="foot__org foot__org--sub"><small>企画・運営パートナー</small><span class="foot__plate foot__plate--sub"><img src="assets/lulu-logo.png" width="556" height="409" alt="Lulu dog trimming" loading="lazy"></span></p>
   <div class="foot__sp" id="foot-sp" hidden><small>協賛</small><div class="foot__sprow"></div></div>
   <dl class="foot__credit">
@@ -532,6 +526,27 @@
 <dialog class="rv" id="rv" aria-label="紹介動画">
   <button class="rv__close" type="button" aria-label="閉じる">×</button>
   <video class="rv__v" controls playsinline></video>
+</dialog>
+<dialog class="spm hm" id="hm" aria-labelledby="hm-name">
+  <button class="spm__close" type="button" aria-label="閉じる">×</button>
+  <div class="spm__body">
+    <div class="hm__head">
+      <img class="hm__ph" src="assets/organizer-face.jpg" width="400" height="400" alt="" loading="lazy">
+      <div>
+        <span class="hm__plate"><img src="assets/irodori-life-logo.png" width="1290" height="639" alt="IRODORI LIFE" loading="lazy"></span>
+        <p class="hm__role">主催<br><span class="nw">株式会社 IRODORI LIFE 代表</span></p>
+        <h2 class="hm__name" id="hm-name">梅田 友基</h2>
+      </div>
+    </div>
+    <div class="hm__msg">
+      <p><b>せっかくなら、<span class="nw">思いっきり楽しみましょう！</span></b></p>
+      <p>トリマーの皆さんに喜んでもらいたくて、あれもこれもと企画を考えていたら、かなり欲張りなイベントになりました（笑）。</p>
+      <p>技術を学ぶもよし、買い物を楽しむもよし、仲間とワイワイ盛り上がるもよし。</p>
+      <p>「楽しかった！」「来てよかった！」「また参加したい！」<br>そう思ってもらえる一日を目指して、全力で準備しています。</p>
+      <p>普段のお取引の有無なんて関係ありません！</p>
+      <p>ぜひ、気軽に遊びに来てください。<br>皆さんと一緒に盛り上がれることを楽しみにしています！</p>
+    </div>
+  </div>
 </dialog>
 <dialog class="spm" id="spm" aria-labelledby="spm-name">
   <button class="spm__close" type="button" aria-label="閉じる">×</button>
@@ -631,6 +646,6 @@
 <a class="float is-hide" href="#entry">無料で来場登録<small>当日粗品プレゼント（数量限定）</small></a>
 <a class="totop" href="#top" aria-label="ページの先頭へ戻る"><span aria-hidden="true">↑</span>TOP</a>
 
-<script src="script.js?v=7.8"></script>
+<script src="script.js?v=7.9"></script>
 </body>
 </html>

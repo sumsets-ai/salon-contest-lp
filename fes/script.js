@@ -444,3 +444,16 @@ var SPONSORS = [
   if (!dlg) return;
   dlg.addEventListener('close', function () { dlg.querySelectorAll('video').forEach(function (v) { v.pause(); }); });
 })();
+
+/* 主催者の紹介（小窓） */
+(function () {
+  var dlg = document.getElementById('hm');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var opener = null;
+  document.querySelectorAll('.js-host').forEach(function (b) {
+    b.addEventListener('click', function () { opener = b; dlg.showModal(); });
+  });
+  dlg.querySelector('.spm__close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { if (opener) opener.focus(); });
+})();

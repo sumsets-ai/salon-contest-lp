@@ -943,3 +943,38 @@ html.js .rv[open]{animation:spmIn .35s var(--ease)}
 .btn--cta{padding-top:20px;padding-bottom:18px;justify-content:center}
 /* GROOM ONEの大きいボタンは光が走るので、吹き出しにせず中に置いたまま */
 .btn--cta{min-width:min(352px,100%)}
+
+/* =========================================================
+   v8.2：主催者あいさつを小さく（下段の紹介＋ロゴを押すと小窓）
+   ========================================================= */
+button.hk__orgplate,button.foot__plate{border:0;font:inherit;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+button.hk__orgplate:hover,button.foot__plate:hover{transform:translateY(-2px);box-shadow:0 6px 14px -6px rgba(0,0,0,.45)}
+
+.hostmini{background:var(--paper-2);border-top:1px solid var(--rule);padding:26px 0}
+.hostmini__in{display:flex;align-items:center;gap:16px}
+.hostmini__ph{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--rule)}
+.hostmini__txt{flex:1;min-width:0}
+.hostmini__who{font-size:12.5px;color:var(--sub);line-height:1.6}
+.hostmini__who small{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--gold-d);border:1px solid currentColor;padding:1px 6px;margin-right:8px;vertical-align:1px}
+.hostmini__msg{font-size:14px;font-weight:700;margin-top:2px}
+.hostmini__btn{flex:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.hostmini__btn:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:620px){
+  .hostmini__in{flex-wrap:wrap;gap:12px 14px}
+  .hostmini__ph{width:56px;height:56px}
+  .hostmini__btn{width:100%;padding:11px}
+}
+
+.hm{max-width:480px}
+.hm__head{display:flex;align-items:center;gap:16px;padding-right:30px}
+.hm__ph{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+.hm__plate{display:inline-block;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:4px 8px}
+.hm__plate img{display:block;width:84px;height:auto}
+.hm__role{font-size:12px;color:var(--sub);margin-top:6px}
+.hm__name{font-family:var(--min);font-weight:800;font-size:20px;letter-spacing:.08em;line-height:1.4}
+.hm__msg{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.95;max-height:52vh;overflow:auto}
+.hm__msg p+p{margin-top:10px}
+.hm__msg b{font-size:15.5px}
+.hostmini .nw,.hm .nw{white-space:nowrap}
+.hm__msg{word-break:auto-phrase}
+@media (max-width:620px){.hm__head{gap:12px}.hm__ph{width:68px;height:68px}.hm__role{font-size:11.5px}.hm__msg b{font-size:15px}}
