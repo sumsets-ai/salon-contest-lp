@@ -385,3 +385,76 @@ ul.judge__bio li{padding-left:1em;text-indent:-1em}
 ul.judge__bio li::before{content:"・";color:var(--rose-l)}
 .judge__note{color:#8f949c!important;margin-top:14px}
 .notice b{color:inherit}
+
+/* =========================================================
+   v0.7：基本色をローズゴールド→ゴールドへ（IRODORI fes'27 LPとそろえる）
+   クラスの色：NEXT GROOMER＝ブロンズ／RISING＝シルバー／SALON PRO＝深いブルー×ゴールド
+   ========================================================= */
+:root{
+  --rg:linear-gradient(115deg,#8a6a2c 0%,#c9a35a 24%,#f3dfa8 47%,#d4b06a 64%,#9c7a35 100%);
+  --rose:#7a5a1f;          /* 白地の文字用：濃いゴールド */
+  --rose-l:#e2c78a;        /* 黒地の文字用：明るいゴールド */
+  --blush:#faf6ec;
+  --blush-2:#f3ecdc;
+  --gl:#e6dcc4;            /* 枠線 */
+}
+html{-webkit-tap-highlight-color:rgba(201,163,90,.25)}
+body{color:#23201a}
+.notice{border-bottom-color:#eadfc4;color:#6b5320}
+.intro__script{color:var(--rose)}
+.cut--dark .cut__line{border-top-color:#3a3326}
+.cut--dark .cut__done{border-top-color:#7a6434}
+.points li{border-color:var(--gl);box-shadow:0 8px 22px -14px rgba(156,122,53,.55)}
+.points mark{background:linear-gradient(transparent 60%,rgba(226,199,138,.7) 60%)}
+.cls,.cls__table th,.cls__table td{border-color:var(--gl)}
+.outline{box-shadow:0 0 0 1px var(--gl)}
+.sched td span{color:#7a6d55}
+.faq dd::before{color:#cdbd98}
+.entry__ttl span{background:linear-gradient(transparent 70%,rgba(201,163,90,.55) 70%)}
+.dateband__btn:hover,.side__entry:hover{background:rgba(201,163,90,.14)}
+
+/* ゴールドのボタン（fes LPのGROOM ONEボタンと同じ光り方） */
+.entry__btn,.entry__btn.is-open{position:relative;overflow:hidden;isolation:isolate;color:#2a1d08;cursor:pointer;
+  background:linear-gradient(115deg,#8a6a2c 0%,#c9a35a 22%,#f3dfa8 45%,#d4b06a 62%,#8a6a2c 85%,#c9a35a 100%);background-size:220% 100%;
+  box-shadow:0 4px 0 #6b4f1c,0 10px 26px rgba(201,163,90,.35),inset 0 0 0 1px rgba(255,246,220,.45)}
+.entry__btn[aria-disabled="true"]{cursor:default}
+.entry__btn:not(.is-open):hover{background:linear-gradient(115deg,#8a6a2c 0%,#c9a35a 22%,#f3dfa8 45%,#d4b06a 62%,#8a6a2c 85%,#c9a35a 100%);background-size:220% 100%}
+.entry__btn::before{content:"";position:absolute;inset:-20% auto -20% -40%;width:30%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg)}
+.dateband__label{color:#2a1d08}
+
+/* クラス名の帯：共通の光（左→右へ、ゆっくり1本） */
+.cls__name{position:relative;overflow:hidden;isolation:isolate}
+.cls__name::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-45%;width:32%;z-index:1;pointer-events:none;transform:skewX(-18deg);background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent)}
+
+/* NEXT GROOMER：ブロンズ（勢い） */
+.cls--next .cls__name{color:#fff;text-shadow:0 1px 2px rgba(60,30,8,.45);
+  background:linear-gradient(115deg,#5e3517 0%,#9a5b2a 30%,#d49660 50%,#a8682f 68%,#6b3d1a 100%);background-size:200% 100%}
+.cls--next .cls__name span{color:#ffe2c4;text-shadow:none}
+
+/* RISING：シルバー */
+.cls--rising .cls__name{color:#1d2026;
+  background:linear-gradient(115deg,#7d848e 0%,#c3c9d0 28%,#f4f6f8 48%,#b4bbc4 66%,#8a919b 100%);background-size:200% 100%}
+.cls--rising .cls__name span{color:#3a3f47}
+
+/* SALON PRO：深いブルー×透明感×ゴールド */
+.cls--pro .cls__name{color:#f3dfa8;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 46%),
+    radial-gradient(120% 140% at 85% 0%,rgba(120,170,230,.38) 0%,rgba(120,170,230,0) 55%),
+    linear-gradient(120deg,#0b1a33 0%,#16325c 55%,#0e2242 100%);
+  box-shadow:inset 0 0 0 1px rgba(226,199,138,.55),inset 0 -2px 0 rgba(201,163,90,.9)}
+.cls--pro .cls__name span{color:#c9a35a}
+.cls--pro .cls__name::after{background:linear-gradient(100deg,transparent,rgba(243,223,168,.5),transparent)}
+
+@media (prefers-reduced-motion:no-preference){
+  .entry__btn{animation:g1bg 6s linear infinite}
+  .entry__btn::before{animation:g1shine 3.2s cubic-bezier(.45,.05,.4,1) infinite}
+  .cls__name::after{animation:clsShine 4.8s cubic-bezier(.45,.05,.4,1) infinite}
+  .cls--rising .cls__name::after{animation-delay:.6s}
+  .cls--pro .cls__name::after{animation-delay:1.2s}
+  .cls--next .cls__name,.cls--rising .cls__name{animation:clsBg 9s ease-in-out infinite alternate}
+}
+@keyframes g1bg{to{background-position:220% 0}}
+@keyframes g1shine{0%{left:-40%}60%,100%{left:130%}}
+@keyframes clsShine{0%{left:-45%}45%,100%{left:130%}}
+@keyframes clsBg{to{background-position:100% 0}}
