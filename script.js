@@ -1,7 +1,8 @@
 /* GROOM ONE 2027 LP v0.1
    申込フォームができたら ENTRY_URL にURLを入れるだけで、
    エントリーボタンがフォームへのリンクに切り替わります。 */
-const ENTRY_URL = ""; // 例："https://forms.example.com/groomone2027"
+const ENTRY_URL = "https://irodorilife22.com/irodori-fes/?fes_form=contest";
+const ENTRY_OPEN = new Date("2026-12-11T00:00:00+09:00"); // この日時になったらボタンが押せるようになる
 
 (() => {
   // ---- スマホメニュー ----
@@ -23,7 +24,7 @@ const ENTRY_URL = ""; // 例："https://forms.example.com/groomone2027"
 
   // ---- エントリーボタン ----
   const btn = document.querySelector(".js-entry");
-  if (ENTRY_URL) {
+  if (ENTRY_URL && Date.now() >= ENTRY_OPEN.getTime()) {
     btn.href = ENTRY_URL;
     btn.target = "_blank";
     btn.rel = "noopener";
