@@ -991,3 +991,7 @@ button.hk__orgplate:hover,button.foot__plate:hover{transform:translateY(-2px);bo
 .mo #program .pbg--learn img{object-position:50% 4%}
 .mo #program .pbg--watch img{object-position:50% 6%}
 .mo #program .pbg--talk img{object-position:50% 45%}
+/* v8.6 髙橋先生を新しい写真に／03試すの背景は吉川先生 */
+.zm__sl--takahashi img{object-position:46% 28%}
+@media (max-width:759px){.zm__sl--takahashi img{object-position:50% 30%}}
+.mo #program .pbg--try img{object-position:45% 30%}
