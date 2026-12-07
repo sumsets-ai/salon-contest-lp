@@ -375,6 +375,8 @@ var SPONSORS = [
   var list = document.querySelector('.qr__list');
   if (!list) return;
   var cards = Array.prototype.slice.call(list.querySelectorAll('.qr__card'));
+  cards = cards.filter(function (c) { return c.parentNode.offsetParent !== null; }); // 公開スイッチで隠れている人は外す
+  if (!cards.length) return;
   var vids = cards.map(function (c) { return c.querySelector('video'); });
   var cur = 0, seen = false;
   function play(i) {

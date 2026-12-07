@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#121014">
-<title>IRODORI fes'27｜憧れに、会いに行こう。2027.3.11 名古屋</title>
+<title>IRODORI fes'27｜明日のトリミングが、変わる。2027.3.11 名古屋</title>
 <meta name="description" content="世界で勝ったハサミさばきを目の前で。トップグルーマーが審査するコンテスト GROOM ONE、普段は試せないプロの道具の展示即売会。2027年3月11日（木）名古屋。入場無料。主催：株式会社 IRODORI LIFE">
 <meta name="robots" content="noindex"><!-- 確認用：正式公開時に外す -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700;1,800&family=Noto+Sans+JP:wght@400;500;700;900&family=Pinyon+Script&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8.7">
+<link rel="stylesheet" href="style.css?v=9.1">
+<script src="reveal.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -65,8 +66,9 @@
       <p class="hk__org"><small>主催</small><button type="button" class="hk__orgplate js-host" aria-haspopup="dialog" aria-label="主催 株式会社 IRODORI LIFE の紹介を開く"><img src="assets/irodori-life-logo.png" width="1290" height="639" alt=""></button></p>
       <p class="hk__kicker">トリマーのための、年に一度のお祭り</p>
       <h1 class="hk__logo" translate="no" aria-label="IRODORI fes'27"><span aria-hidden="true"><span class="lt" style="--i:0">I</span><span class="lt" style="--i:1">R</span><span class="lt" style="--i:2">O</span><span class="lt" style="--i:3">D</span><span class="lt" style="--i:4">O</span><span class="lt" style="--i:5">R</span><span class="lt" style="--i:6">I</span> <i class="lt" style="--i:7">fes</i><b class="lt" style="--i:8">'27</b></span></h1>
-      <p class="hk__catch">憧れに<br>会いに行こう。</p>
-      <p class="hk__lead">世界で勝ったハサミさばきを“目の前で”<br>トップグルーマーが審査するコンテストに、<br>普段は試せないプロの道具。<br>名古屋で1日だけの特別開催。</p>
+      <p class="hk__sub">プロの技と道具に 出会う1日</p>
+      <p class="hk__catch hk__catch--j"><span>明日のトリミングが</span>変わる。</p>
+      <p class="hk__lead">普段は試せないプロのハサミ・道具を<br>手に取って、試して、その場で買える。<br>トップグルーマーが審査するコンテストに、<br>セミナーで学べる時間も。特別な1日を名古屋で。</p>
       <div class="hk__date"><p><b>3.11</b><span><em>2027</em>THU</span></p>
         <div class="seal"><svg><use href="#seal"/></svg><p class="seal__in"><small>ADMISSION</small><b>入場無料</b><span>事前登録で粗品</span></p></div>
       </div>
@@ -74,7 +76,8 @@
       <div class="hk__points">
         <p class="hk__points-hd">この日の見どころ</p>
         <ul>
-          <li class="v-learn"><span class="mk mk--c">全米1位</span>・中村 健太 氏の実犬カット<em class="chk">確認中</em></li>
+          <li class="v-learn" data-veil="nakamura"><span class="mk mk--c">全米1位</span>・中村 健太 氏の実犬カット<em class="chk">確認中</em></li>
+          <li class="v-learn" data-soon="nakamura"><span class="mk mk--c">ビションカット</span>とサロン運営のセミナー</li>
           <li class="v-watch"><span class="mk mk--c">トップグルーマー3名</span>が審査するコンテスト</li>
           <li class="v-buy"><span class="mk">普段は試せない</span>ハサミ・道具を試し切り</li>
           <li class="v-talk">新しい商品・サービスとの出会い</li>
@@ -90,20 +93,20 @@
       <!-- 講師4名が横にスライドし続ける（下の丸い顔写真で選べる） -->
       <div class="hs" aria-roledescription="carousel" aria-label="この日に会える講師陣">
         <div class="hk__photo hs__win">
-          <figure class="hs__sl is-on"><img src="assets/nakamura-full.jpg" width="698" height="860" alt="トロフィーとビション・フリーゼを抱える中村 健太 氏" fetchpriority="high"></figure>
+          <figure class="hs__sl is-on"><img data-veil="nakamura" src="assets/nakamura-full.jpg" width="698" height="860" alt="トロフィーとビション・フリーゼを抱える中村 健太 氏" fetchpriority="high"><div class="soon" data-soon="nakamura" aria-hidden="true"><img class="sil" src="assets/sil-man.png" width="653" height="1400" alt="" loading="lazy"><p><b>COMING SOON</b><small>特別セミナー講師は近日発表</small></p></div></figure>
           <figure class="hs__sl hs__sl--shida"><img src="assets/judge-shida-hero.jpg" width="585" height="720" alt="笑顔の志田 康正 先生" loading="lazy"></figure>
           <figure class="hs__sl hs__sl--takahashi"><img src="assets/takahashi-b-hero.jpg" width="900" height="1109" alt="トイ・プードルを抱く髙橋 伸枝 先生" loading="lazy"></figure>
           <figure class="hs__sl"><img src="assets/yoshikawa-portrait.jpg" width="939" height="1174" alt="犬を整える吉川 雅人 先生" loading="lazy"></figure>
         </div>
         <div class="hk__under">
           <div class="hs__caps" aria-live="polite">
-            <div class="hk__cap hs__cap is-on"><span>SPECIAL SEMINAR</span><b>中村 健太<small>氏</small></b><p>全米大会 LA ピュアブリードクラス 1位<em class="chk">確認中</em></p></div>
+            <div class="hk__cap hs__cap is-on"><span>SPECIAL SEMINAR</span><b data-veil="nakamura">中村 健太<small>氏</small></b><p data-veil="nakamura">全米大会 LA ピュアブリードクラス 1位<em class="chk">確認中</em></p><b data-soon="nakamura">COMING SOON</b><p data-soon="nakamura">ビションカットセミナーの講師は、Instagramで発表します</p></div>
             <div class="hk__cap hs__cap hs__cap--judge"><span>GROOM ONE 審査員</span><b>志田 康正<small>先生</small></b><p>Dog Salon 志田／RISING・SALON PRO 担当<em class="chk">予定</em></p></div>
-            <div class="hk__cap hs__cap hs__cap--judge"><span>GROOM ONE 審査員</span><b>髙橋 伸枝<small>先生</small></b><p>Dog Berry／RISING・SALON PRO 担当<em class="chk">予定</em></p></div>
+            <div class="hk__cap hs__cap hs__cap--judge"><span>GROOM ONE 審査員</span><b>髙橋 伸枝<small>先生</small></b><p>ドッグベリー代表トリマー／RISING・SALON PRO 担当<em class="chk">予定</em></p></div>
             <div class="hk__cap hs__cap hs__cap--judge"><span>GROOM ONE 審査員</span><b>吉川 雅人<small>先生</small></b><p>BUBBLES DOG／NEXT GROOMER 担当<em class="chk">予定</em></p></div>
           </div>
           <div class="hk__judges"><span class="hk__judges-row">
-            <button class="hs__dot is-on" type="button" aria-label="中村 健太 氏を表示" aria-current="true"><img src="assets/nakamura-full.jpg" width="698" height="860" alt=""></button>
+            <button class="hs__dot is-on" type="button" aria-label="特別セミナーの講師を表示" aria-current="true"><img data-veil="nakamura" src="assets/nakamura-full.jpg" width="698" height="860" alt=""><span class="soon-dot" data-soon="nakamura"><img class="sil" src="assets/sil-man.png" width="653" height="1400" alt="" loading="lazy"></span></button>
             <button class="hs__dot" type="button" aria-label="志田 康正 先生を表示"><img src="assets/judge-shida-2.jpg" width="600" height="600" alt=""></button>
             <button class="hs__dot" type="button" aria-label="髙橋 伸枝 先生を表示"><img src="assets/takahashi-b-sq.jpg" width="600" height="600" alt=""></button>
             <button class="hs__dot" type="button" aria-label="吉川 雅人 先生を表示"><img src="assets/judge-yoshikawa.jpg" width="336" height="336" alt=""></button>
@@ -119,7 +122,7 @@
   <div class="zm__stage">
     <p class="zm__in"><span class="zm__in1">来れば</span><span class="zm__in2"><span>会える。</span><span>学べる。</span></span></p>
     <div class="zm__ph">
-      <figure class="zm__sl v-learn"><img src="assets/nakamura-full.jpg" width="698" height="860" alt="中村 健太 氏" loading="lazy"><figcaption><small>SPECIAL SEMINAR</small>中村 健太</figcaption></figure>
+      <figure class="zm__sl v-learn"><img data-veil="nakamura" src="assets/nakamura-full.jpg" width="698" height="860" alt="中村 健太 氏" loading="lazy"><div class="soon soon--zm" data-soon="nakamura" aria-hidden="true"><img class="sil" src="assets/sil-man.png" width="653" height="1400" alt="" loading="lazy"></div><figcaption><small>SPECIAL SEMINAR</small><span data-veil="nakamura">中村 健太</span><span data-soon="nakamura">COMING SOON</span></figcaption></figure>
       <figure class="zm__sl v-watch zm__sl--shida"><img src="assets/judge-shida-full.jpg" width="585" height="872" alt="志田 康正 先生" loading="lazy"><figcaption><small>GROOM ONE 審査員</small>志田 康正</figcaption></figure>
       <figure class="zm__sl v-watch zm__sl--takahashi"><img src="assets/takahashi-b-full.jpg" width="1023" height="1280" alt="髙橋 伸枝 先生" loading="lazy"><figcaption><small>GROOM ONE 審査員</small>髙橋 伸枝</figcaption></figure>
       <figure class="zm__sl v-watch zm__sl--yoshikawa"><img src="assets/yoshikawa-portrait.jpg" width="939" height="1174" alt="吉川 雅人 先生" loading="lazy"><figcaption><small>GROOM ONE 審査員</small>吉川 雅人</figcaption></figure>
@@ -127,7 +130,7 @@
     <div class="zm__txt">
       <p class="zm__k">4 GROOMERS<span>2027.3.11 NAGOYA</span></p>
       <p class="zm__h">この4人に<br>会える1日。</p>
-      <p class="zm__s">全米1位・中村 健太 氏の実犬カットと<br>3名の先生が審査するGROOM ONE</p>
+      <p class="zm__s" data-veil="nakamura">全米1位・中村 健太 氏の実犬カットと<br>3名の先生が審査するGROOM ONE</p><p class="zm__s" data-soon="nakamura">ビションカットセミナーと<br>3名の先生が審査するGROOM ONE</p>
       <a class="zm__link" href="#people">講師陣をくわしく見る</a>
     </div>
   </div>
@@ -138,7 +141,7 @@
 <section class="paper fade" id="program">
   <div class="wrap">
     <div class="pbg" aria-hidden="true">
-      <figure class="pbg--learn"><img src="assets/prog-learn.jpg" width="868" height="1043" alt="" loading="lazy"></figure>
+      <figure class="pbg--learn"><img data-veil="nakamura" src="assets/prog-learn.jpg" width="868" height="1043" alt="" loading="lazy"><img data-soon="nakamura" src="assets/seminar-blur.jpg" width="1164" height="873" alt="" loading="lazy"></figure>
       <figure class="pbg--watch"><img src="assets/prog-watch.jpg" width="785" height="1108" alt="" loading="lazy"></figure>
       <figure class="pbg--try"><img src="assets/prog-try.jpg" width="1280" height="853" alt="" loading="lazy"></figure>
       <figure class="pbg--talk"><img src="assets/prog-talk.jpg" width="1477" height="1108" alt="" loading="lazy"></figure>
@@ -148,8 +151,8 @@
       <li class="v-learn"><a href="#seminar">
         <span class="plist__no">PROGRAM<b>01</b></span>
         <span class="plist__verb">学ぶ</span>
-        <span class="plist__ttl">特別セミナー<small>中村 健太 氏の実犬カット</small></span>
-        <span class="plist__meta">9:30〜／7F 701<br>受講料 12,000円</span>
+        <span class="plist__ttl">特別セミナー<small data-veil="nakamura">中村 健太 氏の実犬カット</small><small data-soon="nakamura">ビションカット・サロン運営</small></span>
+        <span class="plist__meta">9:30〜／7F 701<br><span data-veil="nakamura">受講料 12,000円</span><span data-soon="nakamura">講師は近日発表</span></span>
       
         <span class="plist__pv" aria-hidden="true"><img src="assets/monitor.jpg" width="552" height="390" alt="" loading="lazy"></span>
       </a></li>
@@ -192,7 +195,7 @@
   <div class="wrap">
     <h2 class="mh mh--light mh--one">この日に出会える有名トリマーの講師陣</h2>
     <ul class="pgrid st">
-      <li class="pgrid__main">
+      <li class="pgrid__main" data-veil="nakamura">
         <button class="pgrid__btn" type="button" data-person="nakamura" aria-haspopup="dialog">
         <figure><img src="assets/nakamura-full.jpg" width="698" height="860" alt="中村 健太 氏" loading="lazy"><span class="pgrid__mv">動画あり</span></figure>
         <p class="pgrid__role v-learn">特別セミナー 講師</p>
@@ -201,6 +204,15 @@
         <p class="pgrid__note">全米大会 LA ピュアブリードクラス 1位<em class="chk">確認中</em><br>全米大会 シアトル フリースタイルクラス 2位<em class="chk">確認中</em><br>JKC全国トリミング競技大会 技術賞<br>JKC東北ブロック 最優秀賞<em class="chk">確認中</em></p>
         <span class="pgrid__more">プロフィールを見る<i>+</i></span>
         </button>
+      </li>
+      <li class="pgrid__main pgrid__soon" data-soon="nakamura">
+        <div class="pgrid__btn">
+        <figure><div class="soon" aria-hidden="true"><img class="sil" src="assets/sil-man.png" width="653" height="1400" alt="" loading="lazy"><p><b>COMING SOON</b><small>近日発表</small></p></div></figure>
+        <p class="pgrid__role v-learn">特別セミナー 講師</p>
+        <p class="pgrid__name">COMING SOON</p>
+        <p class="pgrid__org">ビションカットセミナー</p>
+        <p class="pgrid__note">講師は、IRODORI LIFEのInstagramで発表します。</p>
+        </div>
       </li>
       <li>
         <button class="pgrid__btn" type="button" data-person="shida" aria-haspopup="dialog">
@@ -217,7 +229,7 @@
         <figure><img src="assets/takahashi-b-45.jpg" width="900" height="1125" alt="髙橋 伸枝 先生" loading="lazy"></figure>
         <p class="pgrid__role v-watch">GROOM ONE 審査員<em class="tag">予定</em></p>
         <p class="pgrid__name">髙橋 伸枝<small>先生</small></p>
-        <p class="pgrid__org">Dog Berry</p>
+        <p class="pgrid__org">ドッグベリー 代表トリマー</p>
         <p class="pgrid__note">RISING / SALON PRO 担当</p>
         <span class="pgrid__more">プロフィールを見る<i>+</i></span>
         </button>
@@ -237,30 +249,34 @@
     <div class="qline qr">
       <p class="qline__hd">QUEST GROOMER<span>会場で、気軽に話しかけてください</span></p>
       <ul class="qr__list">
-      <li><button class="qr__card" type="button" data-reel="assets/reels/quest-shoda.mp4" aria-label="正田 梓葉さんの紹介動画を音ありで見る">
+      <li data-veil="q_shoda"><button class="qr__card" type="button" data-reel="assets/reels/quest-shoda.mp4" aria-label="正田 梓葉さんの紹介動画を音ありで見る">
         <video src="assets/reels/quest-shoda.mp4" poster="assets/reels/quest-shoda.jpg" muted playsinline preload="none" aria-hidden="true"></video>
         <span class="qr__cap"><small>神奈川</small><b>正田 梓葉</b><span>Lulu dog trimming</span></span>
         <span class="qr__play">音ありで見る</span>
       </button></li>
-      <li><button class="qr__card" type="button" data-reel="assets/reels/quest-nakayama.mp4" aria-label="中山 友裕さんの紹介動画を音ありで見る">
+      <li class="qr__next" data-soon="q_shoda"><div class="soon" aria-hidden="true"><img class="sil" src="assets/sil-woman.png" width="586" height="1400" alt="" loading="lazy"><p><b>COMING SOON</b><small>Instagramで発表</small></p></div></li>
+      <li data-veil="q_nakayama"><button class="qr__card" type="button" data-reel="assets/reels/quest-nakayama.mp4" aria-label="中山 友裕さんの紹介動画を音ありで見る">
         <video src="assets/reels/quest-nakayama.mp4" poster="assets/reels/quest-nakayama.jpg" muted playsinline preload="none" aria-hidden="true"></video>
         <span class="qr__cap"><small>茨城・牛久</small><b>中山 友裕</b><span>pooch</span></span>
         <span class="qr__play">音ありで見る</span>
       </button></li>
-      <li><button class="qr__card" type="button" data-reel="assets/reels/quest-matsumoto.mp4" aria-label="松本 勇真さんの紹介動画を音ありで見る">
+      <li class="qr__next" data-soon="q_nakayama"><div class="soon" aria-hidden="true"><img class="sil" src="assets/sil-man.png" width="653" height="1400" alt="" loading="lazy"><p><b>COMING SOON</b><small>Instagramで発表</small></p></div></li>
+      <li data-veil="q_matsumoto"><button class="qr__card" type="button" data-reel="assets/reels/quest-matsumoto.mp4" aria-label="松本 勇真さんの紹介動画を音ありで見る">
         <video src="assets/reels/quest-matsumoto.mp4" poster="assets/reels/quest-matsumoto.jpg" muted playsinline preload="none" aria-hidden="true"></video>
         <span class="qr__cap"><small>神奈川</small><b>松本 勇真</b><span>Halia Frame</span></span>
         <span class="qr__play">音ありで見る</span>
       </button></li>
-      <li><button class="qr__card" type="button" data-reel="assets/reels/quest-matsuki.mp4" aria-label="松木 沙弥佳さんの紹介動画を音ありで見る">
+      <li class="qr__next" data-soon="q_matsumoto"><div class="soon" aria-hidden="true"><img class="sil" src="assets/sil-man.png" width="653" height="1400" alt="" loading="lazy"><p><b>COMING SOON</b><small>Instagramで発表</small></p></div></li>
+      <li data-veil="q_matsuki"><button class="qr__card" type="button" data-reel="assets/reels/quest-matsuki.mp4" aria-label="松木 沙弥佳さんの紹介動画を音ありで見る">
         <video src="assets/reels/quest-matsuki.mp4" poster="assets/reels/quest-matsuki.jpg" muted playsinline preload="none" aria-hidden="true"></video>
         <span class="qr__cap"><small>鹿児島・指宿</small><b>松木 沙弥佳</b><span>ドッグサロン とまと</span></span>
         <span class="qr__play">音ありで見る</span>
       </button></li>
-      <li class="qr__next"><p><b>WHO'S NEXT?</b><small>決まりしだい紹介します</small></p></li>
-      <li class="qr__next"><p><b>WHO'S NEXT?</b><small>決まりしだい紹介します</small></p></li>
+      <li class="qr__next" data-soon="q_matsuki"><div class="soon" aria-hidden="true"><img class="sil" src="assets/sil-woman.png" width="586" height="1400" alt="" loading="lazy"><p><b>COMING SOON</b><small>Instagramで発表</small></p></div></li>
+      <li class="qr__next"><div class="soon" aria-hidden="true"><img class="sil" src="assets/sil-man.png" width="653" height="1400" alt="" loading="lazy"><p><b>COMING SOON</b><small>Instagramで発表</small></p></div></li>
+      <li class="qr__next"><div class="soon" aria-hidden="true"><img class="sil" src="assets/sil-man.png" width="653" height="1400" alt="" loading="lazy"><p><b>COMING SOON</b><small>Instagramで発表</small></p></div></li>
       </ul>
-      <p class="qr__note">動画は順番に流れます。押すと、大きく音ありで見られます。<button class="qline__btn" type="button" data-person="shoda" aria-haspopup="dialog">正田 梓葉のプロフィールを見る<i>+</i></button></p>
+      <p class="qr__note">QUEST GROOMERは、IRODORI LIFEのInstagramで1人ずつ発表します。発表した人から、ここに動画が並びます。<button class="qline__btn" type="button" data-veil="q_shoda" data-person="shoda" aria-haspopup="dialog">正田 梓葉のプロフィールを見る<i>+</i></button></p>
     </div>
   </div>
 </section>
@@ -271,19 +287,20 @@
   <div class="wrap two">
     <div>
       <p class="pno v-learn">PROGRAM<b>01</b><span>学ぶ</span></p>
-      <h2 class="mh">世界で勝った技術を、<br>目の前で。</h2>
-      <p class="lead">中村 健太 氏（Jumi's World）によるビション・フリーゼの実犬カット。<br>手元を大型モニターに映して実演します。</p>
+      <h2 class="mh" data-veil="nakamura">世界で勝った技術を、<br>目の前で。</h2><h2 class="mh" data-soon="nakamura">プロの手元を、<br>目の前で。</h2>
+      <p class="lead" data-veil="nakamura">中村 健太 氏（Jumi's World）によるビション・フリーゼの実犬カット。<br>手元を大型モニターに映して実演します。</p><p class="lead" data-soon="nakamura">ビション・フリーゼのカットを、手元までじっくり。<br>講師は、IRODORI LIFEのInstagramで発表します。</p>
       <dl class="rows">
         <div><dt>日時</dt><dd>3月11日（木）9:30〜（午前）</dd></div>
         <div><dt>会場</dt><dd>7F 701教室</dd></div>
-        <div><dt>受講料</dt><dd>12,000円（税込）</dd></div>
+        <div><dt>受講料</dt><dd><span data-veil="nakamura">12,000円（税込）</span><span data-soon="nakamura">近日発表</span></dd></div>
         <div><dt>申込</dt><dd>2027年1月8日（金）8:00 受付開始予定<br><a href="https://irodorilife22.com/irodori-fes/" target="_blank" rel="noopener">申込窓口 ↗</a>（詳しくはIRODORI LIFEのInstagramで）</dd></div>
       </dl>
-      <p class="small"><b>毎年およそ2分で満席になる人気セミナーです。</b></p>
+      <p class="small" data-veil="nakamura"><b>毎年およそ2分で満席になる人気セミナーです。</b></p>
       <div class="live">
-        <p class="live__hd">中村さんのあとは、<b>吉川 雅人 先生の40分実践セミナー</b></p>
+        <p class="live__hd"><span data-veil="nakamura">中村さんのあとは、</span><span data-soon="nakamura">12:30からは、</span><b>吉川 雅人 先生の40分実践セミナー</b></p>
         <p>協賛ブースの商品をその場で借りて、ミックス犬をライブで仕上げます。<br>使い心地や技術の解説、質問コーナーも。</p>
         <p class="small">12:30〜（40分の実演と解説・質問で約1時間・予定）／場所は調整中<br>午後は、ミニセミナー・ワンコインセミナー（500円・税込）も準備中です。</p>
+        <p class="small"><b>サロン運営の座学セミナー（無料）</b>も開催します。明日からのサロンづくりに役立つお話を。くわしくは当日、会場で！</p>
       </div>
     </div>
     <figure class="photo">
@@ -397,7 +414,7 @@
       <div class="tt__lane">
         <p class="tt__room"><b>7F 701</b>セミナー</p>
         <div class="tt__track">
-          <p class="tt__ev v-learn" style="--s:1.5;--e:4"><b>9:30–12:00</b>中村 健太 氏 実犬カット</p>
+          <p class="tt__ev v-learn" style="--s:1.5;--e:4"><b>9:30–12:00</b><span data-veil="nakamura">中村 健太 氏 実犬カット</span><span data-soon="nakamura">ビションカットセミナー</span></p>
           <p class="tt__ev v-learn" style="--s:4.5;--e:5.5;padding-left:8px;padding-right:2px;letter-spacing:0;white-space:nowrap"><b>12:30</b>吉川先生</p>
           <p class="tt__ev ev--tba" style="--s:5.5;--e:10"><b>13:30〜</b>ミニセミナー・ワンコインセミナー（準備中）</p>
         </div>
@@ -482,7 +499,7 @@
 <section class="paper fade" id="faq">
   <div class="wrap wrap--narrow">
     <h2 class="mh">よくある質問</h2>
-    <details class="faq"><summary>入場料はかかりますか？</summary><p>入場は無料です。<br>事前に登録すると、当日粗品をプレゼントします（数量限定）。<br>特別セミナーの受講料は12,000円（税込）です。</p></details>
+    <details class="faq"><summary>入場料はかかりますか？</summary><p>入場は無料です。<br>事前に登録すると、当日粗品をプレゼントします（数量限定）。<br><span data-veil="nakamura">特別セミナーの受講料は12,000円（税込）です。</span><span data-soon="nakamura">特別セミナーの受講料は、講師の発表と一緒にお知らせします。</span></p></details>
     <details class="faq"><summary>IRODORI LIFEと取引がなくても行けますか？</summary><p>はい。お取引のないサロン様も大歓迎です。</p></details>
     <details class="faq"><summary>学生も来場できますか？</summary><p>はい。トリマーを目指す学生の方も対象です。<br>GROOM ONEには、学生向けのクラス（NEXT GROOMER）もあります。</p></details>
     <details class="faq"><summary>ひとりで行っても楽しめますか？</summary><p>はい。GROOM ONE QUESTは、ひとりでも参加できるスタンプラリーです。<br>QUEST GROOMERに、気軽に話しかけてください。</p></details>
@@ -515,7 +532,7 @@
     <div><dt>主催</dt><dd>株式会社 IRODORI LIFE</dd></div>
     <div><dt>企画・運営パートナー</dt><dd>Lulu dog trimming／本田 亜希子／松田 古都</dd></div>
     <div><dt>会場協力</dt><dd>名古屋ビジネスアカデミー</dd></div>
-    <div><dt>お問い合わせ</dt><dd>イベントについて：株式会社 IRODORI LIFE（<a href="mailto:contact@irodorilife22.com">contact@irodorilife22.com</a>）<br>コンテストについて：正田 尚平<em class="tag">連絡先 確認中</em></dd></div>
+    <div><dt>お問い合わせ</dt><dd class="foot__contact"><p>イベントについて：株式会社 IRODORI LIFE<br><a href="mailto:contact@irodorilife22.com">contact@irodorilife22.com</a></p><p>コンテストについて：GROOM ONE事務局<br><a href="https://www.instagram.com/groom_one01/" target="_blank" rel="noopener">Instagram DM：@groom_one01 ↗</a></p></dd></div>
     <div><dt>関連ページ</dt><dd>① IRODORI fes'27 イベント公式ページ（このページ）<br>② <a href="https://sumsets-ai.github.io/salon-contest-lp/" target="_blank" rel="noopener">GROOM ONE NAGOYA 2027 コンテスト特設ページ ↗</a></dd></div>
   </dl>
   <p class="foot__copy">© IRODORI LIFE</p>
@@ -614,11 +631,11 @@
   <div class="pm__txt">
     <p class="pm__role v-watch">GROOM ONE 審査員（予定）</p>
     <h3 class="pm__name" id="pm-name">髙橋 伸枝<small>先生</small></h3>
-    <p class="pm__org">Dog Berry</p>
+    <p class="pm__org">ドッグベリー 代表トリマー</p>
     <p class="pm__copy">「人とペットを笑顔でつなぐ架け橋に」</p>
-    <p class="pm__intro">大阪「Dog Berry」トップトリマー、株式会社ル・シアン・ルポ代表取締役。トイプードルの、流行を取り入れたデザインカットと顔まわりのスタイリングに定評がある。2025年のJKC全国トリミング競技大会で技術賞を受賞。日本ペットサロン協会グルーマーディレクターも務め、セミナーやトリミング動画の監修で後進の育成にも力を注ぐ。</p>
+    <p class="pm__intro">大阪「ドッグベリー」代表トリマー、株式会社ル・シアン・ルポ代表取締役。トイプードルの、流行を取り入れたデザインカットと顔まわりのスタイリングに定評がある。2025年のJKC全国トリミング競技大会で技術賞を受賞。日本ペットサロン協会の理事も務め、セミナーやトリミング動画の監修で後進の育成にも力を注ぐ。</p>
     <dl class="pm__rows">
-      <div><dt>主な受賞歴</dt><dd>2013年 JPFペットスタイリストショー グランプリ<br>2014年 全国トリミング競技会 アーティスティック賞<br>2017年 HAPPY GROOMING CONTEST サロンスタイル 3位<br>2025年 JKC全国トリミング競技大会 技術賞<br>2025年 JKC大阪ブロック競技会 最優秀技術賞</dd></div>
+      <div><dt>主な受賞歴</dt><dd>2013年 JPFペットスタイリストショー グランプリ<br>2014年 全国トリミング競技会 アーティスティック賞<br>2017年 HAPPY GROOMING CONTEST サロンスタイル 3位<br>2025年 JKC全国トリミング競技大会 技術賞<br>2025年 JKC大阪ブロック競技会 最優秀技術賞<br>2026年 PIAA AusGroom Sydney アジアンフュージョン部門 マスタークラス 2位</dd></div>
       <div><dt>得意</dt><dd>トイプードルのデザインカット、顔まわりのスタイリング</dd></div>
       <div><dt>担当</dt><dd>RISING / SALON PRO</dd></div>
       <div><dt>当日会える場所</dt><dd>8F 801 GROOM ONE 午後の部（12:00–16:30 予定）</dd></div>
@@ -646,6 +663,6 @@
 <a class="float is-hide" href="https://irodorilife22.com/irodori-fes/" target="_blank" rel="noopener">無料で来場登録<small>当日粗品プレゼント（数量限定）</small></a>
 <a class="totop" href="#top" aria-label="ページの先頭へ戻る"><span aria-hidden="true">↑</span>TOP</a>
 
-<script src="script.js?v=7.9"></script>
+<script src="script.js?v=8.0"></script>
 </body>
 </html>
