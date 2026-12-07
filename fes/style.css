@@ -1053,3 +1053,5 @@ button.hk__orgplate:hover,button.foot__plate:hover{transform:translateY(-2px);bo
 .foot__contact p+p{margin-top:8px}
 .soon img.sil{width:auto!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;opacity:1!important;transform:translateX(-50%)!important;transition:none!important}
 .soon-dot img.sil{position:absolute;left:50%;top:8%;width:auto!important;height:170%!important;max-width:none;aspect-ratio:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;opacity:1!important;transform:translateX(-50%)!important}
+/* v9.2 見る・挑むの背景を髙橋先生の目を開いた写真に */
+.mo #program .pbg--watch img{object-position:66% 12%}
