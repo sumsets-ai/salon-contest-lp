@@ -1062,3 +1062,8 @@ button.hk__orgplate:hover,button.foot__plate:hover{transform:translateY(-2px);bo
 /* v9.5 志田・髙橋は写真4枚を2列で、切らずに丸ごと */
 .pm__photos--two{grid-template-columns:1fr 1fr;align-items:center}
 .pm__photos--two img{aspect-ratio:auto;height:auto;object-fit:contain}
+/* v9.6 協賛企業：決まるまでは文字だけの COMING SOON */
+.sp__soon{text-align:center;padding:48px 0 16px}
+.sp__soon b{display:block;font-family:var(--en);font-style:italic;font-weight:700;font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:.06em;color:var(--gold-d)}
+.sp__soon p{white-space:pre-line;margin:20px 0 0;font-size:15px;font-weight:700;letter-spacing:.06em}
+.foot__spsoon{font-family:var(--en);font-style:italic;font-weight:700;font-size:18px;letter-spacing:.14em;color:var(--gold)}
