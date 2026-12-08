@@ -1,0 +1,25 @@
+/* 完成イメージ用：協賛企業のサンプル（実在しない会社です）。本番では使わない。 */
+window.FES_SPONSORS = [
+  { size: 3, name: 'サンプル刃物製作所', logo: 'assets/sponsors/sample-blade.svg', floor: '7F 702（ハサミ）',
+    comment: '創業50年のトリミングシザー専門メーカー。手の大きさや握り方に合わせて、1本ずつ調整します。',
+    tryit: '新作シザー全12種の試し切り／その場で研ぎ・調整', url: 'https://example.com/' },
+  { size: 2, name: 'サンプルドライヤー株式会社', logo: 'assets/sponsors/sample-dryer.svg', floor: '6F 601',
+    comment: '大型犬もすばやく乾かせる、静かなブロワーとドライヤーをつくっています。',
+    tryit: '新型ブロワーの風量・音の体験', url: 'https://example.com/' },
+  { size: 2, name: 'サンプルシャンプー株式会社', logo: 'assets/sponsors/sample-shampoo.svg', floor: '6F 601',
+    comment: 'サロン専売のシャンプー・コンディショナー。皮膚の弱い子向けのラインもあります。',
+    tryit: '全10種の香り・泡立ちのお試し', url: 'https://example.com/' },
+  { size: 2, name: 'サンプルテーブル株式会社', logo: 'assets/sponsors/sample-table.svg', floor: '6F 601',
+    comment: '腰にやさしい電動昇降のトリミングテーブル。サロンの広さに合わせて選べます。',
+    tryit: '昇降テーブルの高さ・安定感の体験', url: 'https://example.com/' },
+  { size: 1, name: 'サンプルブラシ株式会社', logo: 'assets/sponsors/sample-brush.svg', floor: '6F 601',
+    comment: '職人が手で植えたスリッカーとコーム。', tryit: 'ブラシ・コームの使い比べ' },
+  { size: 1, name: 'サンプルクリッパー株式会社', logo: 'assets/sponsors/sample-clipper.svg', floor: '6F 601',
+    comment: '軽くて熱くなりにくいコードレスクリッパー。', tryit: '新作クリッパーの試用' },
+  { size: 1, name: 'サンプルフード株式会社', logo: 'assets/sponsors/sample-food.svg', floor: '6F 601',
+    comment: 'サロンで扱いやすい、国産素材のおやつとフード。', tryit: 'サンプル品のお持ち帰り' },
+  { size: 1, name: 'サンプルシステム株式会社', logo: 'assets/sponsors/sample-system.svg', floor: '6F 601',
+    comment: 'サロンの予約・カルテをスマホひとつで。', tryit: '予約アプリのデモ操作' },
+  { size: 1, name: 'サンプルタオル株式会社', logo: 'assets/sponsors/sample-towel.svg', floor: '6F 601',
+    comment: 'よく吸って早く乾く、サロン用のタオル。', tryit: '吸水タオルの使い比べ' }
+];

@@ -292,7 +292,7 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
 // size：3＝いちばん大きく（1社）／2＝大きく／1＝標準。ページには大きさだけが出て、プラン名は出ない。
 // 並び順：大きい順。同じ大きさの中では、この一覧に書いた順。
 // sample:true の行は「掲載予定」の空き枠として出る（本物の企業を入れたら消す）。
-var SPONSORS = [
+var SPONSORS = window.FES_SPONSORS || [  // 完成イメージ用ページ（final.html）では sponsors_sample.js の一覧を使う
   // 書き方の例：
   // { size: 2, name: '株式会社〇〇', logo: 'assets/sponsors/xxx.png', comment: 'ひと言コメント', tryit: '当日試せるもの', floor: '7F 702', url: 'https://example.com/' },
   { size: 3, sample: true },
@@ -366,6 +366,7 @@ var SPONSORS = [
     b.setAttribute('aria-label', (s.sample ? '協賛企業（掲載予定）' : (s.name || '協賛企業')) + 'の紹介を開く');
     b.style.setProperty('--d', (k * 0.07).toFixed(2) + 's');
     b.appendChild(face(s));
+    if (s.floor && !s.sample) b.appendChild(el('span', 'sp__fl', s.floor.replace(/（.*）/, ''))); // ブースの階を左上に小さく
     b.addEventListener('click', function () { open(s, b); });
     row.appendChild(b);
   });

@@ -1085,3 +1085,9 @@ button.hk__orgplate:hover,button.foot__plate:hover{transform:translateY(-2px);bo
 /* スマホだけ改行する <br class="br-sp"> */
 .br-sp{display:none}
 @media (max-width:759px){.br-sp{display:inline}}
+
+/* v9.9：協賛ロゴの左上にブースの階、右下に「＋」（押せることを示す） */
+.sp__fl{position:absolute;top:6px;left:9px;font-family:var(--en);font-weight:700;font-size:11.5px;letter-spacing:.06em;line-height:1;color:var(--gold-d)}
+.sp__it:not(.is-sample)::after{content:"+";position:absolute;right:9px;bottom:5px;font-family:var(--en);font-weight:700;font-size:15px;line-height:1;color:var(--gold-d);transition:transform .3s var(--ease)}
+.sp__it:not(.is-sample):hover::after{transform:rotate(90deg)}
+@media (max-width:759px){.sp__fl{top:5px;left:7px;font-size:10px}.sp__it:not(.is-sample)::after{right:7px;bottom:4px;font-size:13px}}
