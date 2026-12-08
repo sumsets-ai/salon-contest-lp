@@ -463,3 +463,8 @@ body{color:#23201a}
 @media (min-width:600px) and (max-width:1079px){:root{--col:640px}}
 /* 当日の流れ：同じ時刻の2つを1行にまとめる */
 .sched td .sched__also{margin-top:8px}
+
+/* v0.9：エントリー見出しを1行で大きく（上に3クラス名） */
+.entry__ttl{margin:14px 0 16px}
+.entry__ttl .entry__cls{display:block;margin-bottom:12px;font-family:var(--en);font-style:italic;font-weight:700;font-size:13px;letter-spacing:.1em;color:var(--gold);white-space:nowrap}
+.entry__ttl span{display:inline-block;font-size:clamp(40px,12vw,52px);line-height:1.15;letter-spacing:.06em;padding:0 .08em;background:linear-gradient(transparent 62%,rgba(201,163,90,.6) 62%)}
