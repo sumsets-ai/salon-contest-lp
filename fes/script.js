@@ -76,6 +76,13 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
   var dots = hs.querySelectorAll('.hs__dot');
   var n = sl.length, cur = 0, timer = null, hover = false, seen = true;
   var WAIT = 3800;
+  // 特別セミナー講師が未発表の間は、シルエットではなく志田先生の写真から始める
+  if (window.FES_SHOW && !window.FES_SHOW.nakamura && n > 1) {
+    [sl, caps, dots].forEach(function (g) { if (g[0]) g[0].classList.remove('is-on'); if (g[1]) g[1].classList.add('is-on'); });
+    if (dots[0]) dots[0].setAttribute('aria-current', 'false');
+    if (dots[1]) dots[1].setAttribute('aria-current', 'true');
+    cur = 1;
+  }
   function go(k) {
     k = (k + n) % n;
     if (k === cur) return;
@@ -122,10 +129,11 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
   if (zm && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.intersectionRatio >= 0.25) zm.classList.add('is-go');
-        else if (!e.isIntersecting) zm.classList.remove('is-go');
+        // 上端が画面の下から3分の1まで来たら出す（待たせて暗い画面が続かないように）
+        if (e.isIntersecting) zm.classList.add('is-go');
+        else zm.classList.remove('is-go');
       });
-    }, { threshold: [0, 0.25] }).observe(zm);
+    }, { threshold: 0, rootMargin: '0px 0px -33% 0px' }).observe(zm);
   } else if (zm) zm.classList.add('is-go');
   var items = pg ? pg.querySelectorAll('.plist > li') : [];
   var dots = pg ? pg.querySelectorAll('.pdots button') : [];
@@ -192,10 +200,11 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
       var p = prog(zm);
       // 0〜0.12：「来れば 会える。学べる。」を見せる → 0.12〜0.36：文字が手前に抜ける
       // 0.22〜0.62：4人の帯が差し込む → 0.68〜0.9：「この4人に会える1日。」
-      zm.style.setProperty('--a', clamp((p - 0.12) / 0.24).toFixed(4));
-      var g = clamp((p - 0.22) / 0.4);
+      // （v8.2：暗い時間を減らすため、文字が抜けるのと帯が入るのを重ねて早めた）
+      zm.style.setProperty('--a', clamp((p - 0.1) / 0.2).toFixed(4));
+      var g = clamp((p - 0.12) / 0.38);
       zm.style.setProperty('--g', g.toFixed(4));
-      zm.style.setProperty('--t', clamp((p - 0.68) / 0.22).toFixed(4));
+      zm.style.setProperty('--t', clamp((p - 0.56) / 0.22).toFixed(4));
     }
     if (pg && items.length) {
       var pr = pg.getBoundingClientRect();
