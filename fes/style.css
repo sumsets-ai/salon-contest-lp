@@ -1081,3 +1081,7 @@ button.hk__orgplate:hover,button.foot__plate:hover{transform:translateY(-2px);bo
   .qr__next .soon img.sil{max-height:62%;opacity:.55!important}
   .qr__next .soon{background:radial-gradient(110% 70% at 50% 40%,#3a3240 0,#1c181f 55%,#0f0d10 100%)}
 }
+
+/* スマホだけ改行する <br class="br-sp"> */
+.br-sp{display:none}
+@media (max-width:759px){.br-sp{display:inline}}
