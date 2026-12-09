@@ -1091,3 +1091,10 @@ button.hk__orgplate:hover,button.foot__plate:hover{transform:translateY(-2px);bo
 .sp__it:not(.is-sample)::after{content:"+";position:absolute;right:9px;bottom:5px;font-family:var(--en);font-weight:700;font-size:15px;line-height:1;color:var(--gold-d);transition:transform .3s var(--ease)}
 .sp__it:not(.is-sample):hover::after{transform:rotate(90deg)}
 @media (max-width:759px){.sp__fl{top:5px;left:7px;font-size:10px}.sp__it:not(.is-sample)::after{right:7px;bottom:4px;font-size:13px}}
+/* v10.0 シルエット差し替え（上半身）・主催者写真を大きく */
+.soon .sil{max-height:86%;filter:none}
+.soon--zm .sil{max-height:78%}
+.soon-dot img.sil{top:4%!important;height:118%!important}
+.hostmini__ph{width:112px;height:112px}
+@media (max-width:759px){.hostmini__ph{width:84px;height:84px}}
+@media (min-width:905px){.qr__next .soon img.sil{max-height:78%;opacity:.85!important}}
