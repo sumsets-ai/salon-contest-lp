@@ -468,3 +468,33 @@ body{color:#23201a}
 .entry__ttl{margin:14px 0 16px}
 .entry__ttl .entry__cls{display:block;margin-bottom:12px;font-family:var(--en);font-style:italic;font-weight:700;font-size:13px;letter-spacing:.1em;color:var(--gold);white-space:nowrap}
 .entry__ttl span{display:inline-block;font-size:clamp(40px,12vw,52px);line-height:1.15;letter-spacing:.06em;padding:0 .08em;background:linear-gradient(transparent 62%,rgba(201,163,90,.6) 62%)}
+/* v1.0 大会競技規定ページ（rules.html）と、LPからの入口 */
+.rg-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:16px 18px;border:1px solid var(--ink);border-radius:16px;text-decoration:none;color:var(--ink);background:#fff;transition:background .2s,color .2s}
+.rg-link b{display:block;font-weight:900;font-size:16px}
+.rg-link small{display:block;font-size:12px;color:#6b6b6b;margin-top:2px}
+.rg-link i{font-style:normal;font-family:var(--en);font-weight:700;font-size:22px;color:var(--rose)}
+.rg-link:hover{background:var(--ink);color:#fff}.rg-link:hover small{color:#cfcfcf}
+.rg-back{font-size:12.5px;font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;margin-right:6px}
+.rg-head{padding-bottom:30px}
+.rg-toc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.rg-toc a{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:var(--blush);font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.35}
+.rg-toc a b{font-family:var(--en);font-style:italic;font-size:15px;color:var(--rose);flex:none}
+.rg-body{padding:0 22px 48px}
+.rg-sec{padding:30px 0 26px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.rg-sec h2{display:flex;align-items:baseline;gap:10px;font-weight:900;font-size:19px;line-height:1.4;margin-bottom:14px}
+.rg-sec h2 b{font-family:var(--en);font-style:italic;font-weight:700;font-size:28px;line-height:1;background:var(--rg);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
+.rg-sec p{font-size:14.5px;line-height:1.85;margin-bottom:10px}
+.rg-sec .rg-sub{font-weight:700;margin-top:4px;margin-bottom:6px}
+.rg-sec strong{font-weight:900;background:linear-gradient(transparent 62%,rgba(201,163,90,.35) 62%)}
+.rg-sec ul{margin:0 0 12px;padding:14px 16px;background:var(--gray);border-radius:12px}
+.rg-sec li{font-size:14px;line-height:1.75;padding-left:1.1em;position:relative}
+.rg-sec li+li{margin-top:4px}
+.rg-sec li::before{content:"";position:absolute;left:.15em;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.rg-sec .rg-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0;background:none}
+.rg-sec .rg-chips li{padding:14px 6px;background:var(--ink);color:#fff;border-radius:12px;text-align:center;font-weight:900;font-size:14px;line-height:1.4}
+.rg-sec .rg-chips li::before{display:none}
+.rg-sec .rg-chips small{display:block;font-weight:500;font-size:11px;color:#b9bdc3}
+.rg-end{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:26px;border-top:1px solid var(--line)}
+.rg-end__btn{display:block;width:100%;text-align:center;padding:15px;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;text-decoration:none}
+.rg-end__top{font-size:13px;color:#6b6b6b}
+.rg-sec .rg-chips{grid-template-columns:1.3fr 1fr 1fr}.rg-sec .rg-chips small{font-size:10.5px;letter-spacing:-.02em;white-space:nowrap}
