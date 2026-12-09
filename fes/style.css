@@ -1098,3 +1098,5 @@ button.hk__orgplate:hover,button.foot__plate:hover{transform:translateY(-2px);bo
 .hostmini__ph{width:112px;height:112px}
 @media (max-width:759px){.hostmini__ph{width:84px;height:84px}}
 @media (min-width:905px){.qr__next .soon img.sil{max-height:78%;opacity:.85!important}}
+.zm__in2.zm__in2--5{font-size:clamp(48px,8.6vw,130px)}
+@media (max-width:759px){.zm__in2.zm__in2--5{font-size:clamp(48px,16vw,80px)}}
