@@ -502,3 +502,9 @@ body{color:#23201a}
 .rg-sec .rg-small{font-size:13px;color:#555;margin-top:-2px}
 .rg-note,.rg-sec .rg-small{word-break:auto-phrase}.rg-sec .rg-chips{grid-template-columns:repeat(3,1fr)}.rg-sec .rg-chips li{display:flex;flex-direction:column;justify-content:center}
 .rg-sec .rg-chips li{font-size:13px;padding:14px 2px;letter-spacing:-.02em;white-space:nowrap}
+/* v1.3 エントリー欄から規定ページへ */
+.entry__rg{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:22px;padding:13px 14px;border:1px solid rgba(226,199,138,.55);border-radius:14px;color:#e8e9eb;font-size:13.5px;text-decoration:none;line-height:1.5;word-break:auto-phrase}
+.entry__rg b{color:var(--rose-l);font-weight:900}
+.entry__rg i{font-style:normal;color:var(--rose-l);font-weight:700}
+.entry__rg:hover{background:rgba(255,255,255,.06)}
+.entry__rg+.entry__btn{margin-top:12px}
