@@ -1100,3 +1100,9 @@ button.hk__orgplate:hover,button.foot__plate:hover{transform:translateY(-2px);bo
 @media (min-width:905px){.qr__next .soon img.sil{max-height:78%;opacity:.85!important}}
 .zm__in2.zm__in2--5{font-size:clamp(48px,8.6vw,130px)}
 @media (max-width:759px){.zm__in2.zm__in2--5{font-size:clamp(48px,16vw,80px)}}
+/* v10.2 主催者写真をさらに大きく */
+.hostmini__ph{width:168px;height:168px}
+@media (max-width:759px){.hostmini__ph{width:120px;height:120px}}
+/* v10.3 主催者写真：角を丸めた四角で大きく */
+.hostmini__ph{width:184px;height:184px;border-radius:14px}
+@media (max-width:759px){.hostmini__ph{width:144px;height:144px;border-radius:12px}}
