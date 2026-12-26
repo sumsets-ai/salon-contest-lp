@@ -905,10 +905,12 @@ html.js .spm[open]{animation:spmIn .35s var(--ease)}
 @media (max-width:520px){.qr__list{grid-auto-columns:58%}}
 
 /* 大きく音ありで見る */
-.rv{padding:0;border:0;background:#000;width:auto;max-width:calc(100vw - 32px);overflow:visible}
-.rv::backdrop{background:rgba(10,8,12,.86)}
-.rv__v{display:block;height:min(82vh,calc((100vw - 32px) * 16 / 9));width:auto;max-width:100%;aspect-ratio:9/16;background:#000}
-.rv__close{position:absolute;top:-46px;right:0;width:40px;height:40px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+/* 紹介動画の小窓：動画と同じ大きさにして、画面の中央に出す（縦横比 9:16） */
+.rv{position:fixed;inset:0;margin:auto;padding:0;border:0;background:#000;--w:min(84vw,400px,calc((100vh - 128px) * 9 / 16));width:var(--w);height:calc(var(--w) * 16 / 9);max-width:none;max-height:none;overflow:visible;box-shadow:0 0 0 1px rgba(201,163,90,.55),0 30px 80px -10px rgba(0,0,0,.8)}
+@supports (height:100dvh){.rv{--w:min(84vw,400px,calc((100dvh - 128px) * 9 / 16))}}
+.rv::backdrop{background:rgba(10,8,12,.8)}
+.rv__v{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.rv__close{position:absolute;top:-52px;right:0;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);background:rgba(10,8,12,.6);color:#fff;font-size:22px;cursor:pointer}
 html.js .rv[open]{animation:spmIn .35s var(--ease)}
 
 /* 講師：動画ありの印・小窓の動画 */
