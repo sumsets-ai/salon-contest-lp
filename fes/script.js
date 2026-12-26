@@ -343,16 +343,16 @@ var SPONSORS = window.FES_SPONSORS || [  // 完成イメージ用ページ（fin
     dlg.showModal();
   }
 
-  // 本物の企業がまだ1社も無いあいだは、枠を出さずに「COMING SOON」の文字だけを出す（枠の仕組みは残してある）
+  // 本物の企業がまだ1社も無いあいだは、枠を出さずに「順次公開」の文字だけを出す（枠の仕組みは残してある）
   var hasReal = items.some(function (s) { return !s.sample; });
   if (!hasReal) {
     var lead = document.getElementById('sp-lead'); if (lead) lead.hidden = true;
     var soon = el('div', 'sp__soon');
-    soon.appendChild(el('b', '', 'COMING SOON'));
+    soon.appendChild(el('b', '', '順次公開'));
     soon.appendChild(el('p', '', 'どんな企業が名古屋に集まるのか。\n発表をお楽しみに。'));
     list.appendChild(soon);
     var fs0 = document.getElementById('foot-sp');
-    if (fs0) { fs0.querySelector('.foot__sprow').appendChild(el('span', 'foot__spsoon', 'COMING SOON')); fs0.hidden = false; }
+    if (fs0) { fs0.querySelector('.foot__sprow').appendChild(el('span', 'foot__spsoon', '順次公開')); fs0.hidden = false; }
     return;
   }
 

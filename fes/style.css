@@ -220,8 +220,6 @@ ol,ul{list-style:none}
   .ctable tr{display:grid;grid-template-columns:1fr auto;padding:14px 0;border-bottom:1px solid var(--rule)}
   .ctable th,.ctable td{border:0;padding:0}
   .ctable td:nth-child(2){grid-column:1/-1;order:3;font-size:13px;color:var(--sub)}
-  .ctable td:nth-child(3){order:4;font-size:12px;color:var(--sub)}
-  .ctable td:nth-child(3)::before{content:"定員 "}
 }
 .go1{margin-top:36px}
 
@@ -1064,9 +1062,9 @@ button.hk__orgplate:hover,button.foot__plate:hover{transform:translateY(-2px);bo
 .pm__photos--two img{aspect-ratio:auto;height:auto;object-fit:contain}
 /* v9.6 協賛企業：決まるまでは文字だけの COMING SOON */
 .sp__soon{text-align:center;padding:48px 0 16px}
-.sp__soon b{display:block;font-family:var(--en);font-style:italic;font-weight:700;font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:.06em;color:var(--gold-d)}
+.sp__soon b{display:block;font-family:var(--min);font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1.2;letter-spacing:.12em;color:var(--gold-d)}
 .sp__soon p{white-space:pre-line;margin:20px 0 0;font-size:15px;font-weight:700;letter-spacing:.06em}
-.foot__spsoon{font-family:var(--en);font-style:italic;font-weight:700;font-size:18px;letter-spacing:.14em;color:var(--gold)}
+.foot__spsoon{font-weight:700;font-size:15px;letter-spacing:.14em;color:var(--gold)}
 
 /* ===================== v9.7：通しチェックの修正 ===================== */
 /* 講師カードの肩書き：言葉の途中で改行しない（入りきらない時だけ折る） */
