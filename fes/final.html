@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700;1,800&family=Noto+Sans+JP:wght@400;500;700;900&family=Pinyon+Script&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10.5">
+<link rel="stylesheet" href="style.css?v=10.6">
 <script src="reveal.js?v=2"></script>
 <style>@media(min-width:960px){.qr__list{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}}</style>
 </head>
@@ -310,25 +310,43 @@
 
 <!-- ========== PROGRAM 01 学ぶ ========== -->
 <div class="cut cut--paper" aria-hidden="true"><div class="cut__in"><span class="cut__line"></span><span class="cut__done"></span><span class="cut__sc"><svg viewBox="0 0 24 24" width="24" height="24"><g class="blade blade--a"><circle cx="6" cy="6" r="3"/><path d="M8.6 7.5 21 17.4"/></g><g class="blade blade--b"><circle cx="6" cy="18" r="3"/><path d="M8.6 16.5 21 6.6"/></g></svg></span></div></div>
-<section class="paper fade" id="seminar">
-  <div class="wrap two">
-    <div>
+<section class="paper fade nk" id="seminar">
+  <div class="nk__hero" data-veil="nakamura">
+    <figure class="nk__ph"><img src="assets/nakamura-full.jpg" width="698" height="860" alt="トロフィーとビション・フリーゼを抱える中村 健太 氏" loading="lazy"></figure>
+    <div class="nk__tx">
       <p class="pno v-learn">PROGRAM<b>01</b><span>学ぶ</span></p>
-      <h2 class="mh" data-veil="nakamura">世界で勝った技術を、<br>目の前で。</h2><h2 class="mh" data-soon="nakamura">プロの手元を、<br>目の前で。</h2>
-      <p class="lead" data-veil="nakamura">中村 健太 氏（Jumi's World）によるビション・フリーゼの実犬カット。<br>手元を大型モニターに映して実演します。</p><p class="lead" data-soon="nakamura">ビション・フリーゼのカットを、手元までじっくり。<br>講師は、IRODORI LIFEのInstagramで発表します。</p>
-      <dl class="rows">
+      <p class="nk__name">中村 健太<small>氏</small></p>
+      <p class="nk__aw">全米大会 LA ピュアブリードクラス 1位<small>Jumi's World</small></p>
+      <h2 class="nk__h">世界で勝った技術を、<br class="nk__br">目の前で。</h2>
+      <p class="nk__lead">ビション・フリーゼの実犬カット。<br>手元を大型モニターに映して実演します。</p>
+      <dl class="nk__facts">
         <div><dt>日時</dt><dd>3月11日（木）9:30〜（午前）</dd></div>
         <div><dt>会場</dt><dd>7F 701教室</dd></div>
-        <div><dt>受講料</dt><dd><span data-veil="nakamura">12,000円（税込）</span><span data-soon="nakamura">近日発表</span></dd></div>
-        <div><dt>申込</dt><dd>2027年1月8日（金）8:00 受付開始<br><a href="https://irodorilife22.com/irodori-fes/" target="_blank" rel="noopener">申込窓口 ↗</a>（詳しくはIRODORI LIFEのInstagramで）</dd></div>
+        <div><dt>受講料</dt><dd>12,000円（税込）</dd></div>
+        <div><dt>申込</dt><dd>2027年1月8日（金）8:00 受付開始<br><a href="https://irodorilife22.com/irodori-fes/" target="_blank" rel="noopener">申込窓口 ↗</a><small>詳しくはIRODORI LIFEのInstagramで</small></dd></div>
       </dl>
-      <p class="small" data-veil="nakamura"><b>毎年およそ2分で満席になる人気セミナーです。</b></p>
-      <div class="live">
-        <p class="live__hd"><span data-veil="nakamura">中村さんのあとは、</span><span data-soon="nakamura">12:30からは、</span><b>吉川 雅人 先生の40分実践セミナー</b></p>
-        <p>協賛ブースの商品をその場で借りて、ミックス犬をライブで仕上げます。<br>使い心地や技術の解説、質問コーナーも。</p>
-        <p class="small">12:30〜（40分の実演と解説・質問で約1時間）／7F 701教室</p>
-        <p class="small">午後は13:30から、同じ7F 701教室で<b>サロン運営の座学セミナー（無料）</b>を開催します。明日からのサロンづくりに役立つお話を。くわしくは当日、会場で！</p>
-      </div>
+      <p class="nk__full">毎年およそ2分で満席になる人気セミナーです。</p>
+    </div>
+  </div>
+  <!-- 講師を伏せるとき（reveal.js の nakamura が false）だけ出る -->
+  <div class="wrap nk__soon" data-soon="nakamura">
+    <p class="pno v-learn">PROGRAM<b>01</b><span>学ぶ</span></p>
+    <h2 class="mh">プロの手元を、<br>目の前で。</h2>
+    <p class="lead">ビション・フリーゼのカットを、手元までじっくり。<br>講師は、IRODORI LIFEのInstagramで発表します。</p>
+    <dl class="rows">
+      <div><dt>日時</dt><dd>3月11日（木）9:30〜（午前）</dd></div>
+      <div><dt>会場</dt><dd>7F 701教室</dd></div>
+      <div><dt>受講料</dt><dd>近日発表</dd></div>
+      <div><dt>申込</dt><dd>2027年1月8日（金）8:00 受付開始<br><a href="https://irodorilife22.com/irodori-fes/" target="_blank" rel="noopener">申込窓口 ↗</a>（詳しくはIRODORI LIFEのInstagramで）</dd></div>
+    </dl>
+  </div>
+  <div class="wrap nk__low">
+    <div class="nk__after">
+      <h3>このあとの701教室</h3>
+      <ol>
+        <li><time datetime="12:30">12:30</time><div><b>吉川 雅人 先生の40分実践セミナー</b><p>協賛ブースの商品をその場で借りて、ミックス犬をライブで仕上げます。使い心地や技術の解説、質問コーナーも。（40分の実演と解説・質問で約1時間）</p></div></li>
+        <li><time datetime="13:30">13:30</time><div><b>サロン運営の座学セミナー（無料）</b><p>明日からのサロンづくりに役立つお話を。くわしくは当日、会場で！</p></div></li>
+      </ol>
     </div>
     <figure class="photo">
       <img src="assets/seminar-room.jpg" width="1600" height="1200" alt="大勢の受講者が、モニターに映るカットの手元を見ているセミナーの様子" loading="lazy">
